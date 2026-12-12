@@ -1,0 +1,4009 @@
+{
+  "description": "Sample IDs only from completed 8-task 100/task runs; no scores or predictions imported.",
+  "source_sha256": {
+    "results/11/long/predictions.jsonl": "d17ea54c20c6790fe9fe0e116f12f50d69ffa72bb1437481cb8e231a73b86cab",
+    "results/11/4new/predictions.jsonl": "a9e46f350b73f1631ce3dab93a2e5bfd1a06252ccf95589f3d84a2730b5f8a15"
+  },
+  "samples": [
+    {
+      "task": "gov_report",
+      "_id": "00cee8bad9ec18d013af6d0e731f1bc7af22da0d06bf6d00",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "02205a009a0372f40788ffee246ca81298f2cd5a0e622748",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "0371cc1b07fbeda7a45b02063ca36c1d740834ac14eb2b5f",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "052f22dafd736b1df286b3b4188184d3ee213281295b3ea0",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "0708332f2b27ef8843c261a207213212e80322ad79286259",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "0f6c000c1653bd9ad797ec6f7ab49051531cf0181ac1c572",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "127e7f0f8f477509213721a8f6c0be22aca9c44292dacafe",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "12ad5b0b70969611c55885d07240169385511b1e2668e3f0",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "134b07658f28cfc8a41b3f313669d73802d9945c738abc13",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "14fff932d702f49ba8037e3853528f5c24952fea97e12075",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "155a5ed26a157dfdae3b46f8f627df30831753dab59c6bdf",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "181291f41792b5469d807cb0ac8bbef173c02c436a85cbc9",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "1b6b47fa851187e2eb91a700bfab672580beef5a1671dd5c",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "1db8c890abd57fd394f87d7b7707ae294ee9edb1d71eda63",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "21a88b8ac5c42a6f566eadadaeaf2f727d9d01024b2dcd3b",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "251ea5626e6d1114c4dc6a78c7da53e963adfff095740ef3",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "27d885cb5ea10bfe6a9123867b285a9850aa8415d960493b",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "2c913d1165908b4ac453f06f423bfd592d01adf5894ca7e3",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "2ffa8e41905ff69637e32b478476fd68758395f1ac7d3dcd",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "319c69c85ff4fca2d9614e3b8dec5fd53d7248892400e56c",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "35702fb495ed7d8c2e9e8316e0e456a50378a632f98ada4b",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "3e8ad49dcf944a40c33361105c7fda3e4e569af90ba6da05",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "3f0558c30e60591ddf9f0e401f8c86c7e1b5be72c90ba50a",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "41203c9bcb9e82d6bfa289c0641ca1ef08073d52ceeec7f5",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "45c9d84fac2d35cc13b5a0b6716a3d1a9a5ccff921c4dd6a",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "472f8bd04a40ac32a4e44582f106714097d5acdabb59a978",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "490f14d293ac1c261a07bd50aeac2e86a9e76c726d7883a2",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "494cc4ce8a3c65fd0c1284427d08e9305acb10313708e4e9",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "4bd6930b3b65caf89aa127d679a80294f31f9cfa7cdab703",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "4bdece48fd21b6df53b6716155d6466eb3573a4390e175d2",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "505345771a2e5b438ea4bfa7c0f238f8787f45b0ca52ef7d",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "505fee99f21568a0ba3f034052073611384ef23894390ab1",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "51cd5afed9cae995a94fc47f4fb54ba657f8b4e1cc91893d",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "526d812057ca29c7ad0e6b1e48a0fc3a63a2a4ecd914c4f8",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "52c18fcac6f70755770f9bd45f030388a448a9ad0f9b64be",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "5708feab96b741f84e0dba83cac3823b2215724702382865",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "5ff322b828f3adf54570798244cb178e360f53f0d6bbaf80",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "610a8939f0468afb49281c0bfd81d3dbf0dd43a787207cd6",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "62d13b7a4d82174165aff7eb6ed3bd7b4cb0b87255a7173e",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "63bfe4332c2b9854797561b506336d4a5f5b878b005b6b0b",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "64783ddf48e7a912be7c5d5b7e10f3ac6cad81444d8aff62",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "679f8b9b9a028f34abb79be22c978d1d4b377ce6ca1f12f9",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "6f6b6187fc270471899d0ce86ec305328fcee442361be864",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "718451981624500204d9248fd18aa0f62b9e16673d171e37",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "79efb6240ef8486e6a6eeb17feafaae41d5cbd53412d244e",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "7decb8feac7c313ba51e5813869dc0723e029c13c3a6aed1",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "7f21e3c570659ad20f8f3fd0d75185871326886b253a3f92",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "81e845f35acd55c1f6b4edda428a0a52fd22bade5be9cf13",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "83194d3e3da7860a5887ebb02d707d755797744545a1bb31",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "864c2b03ab84ceb4179238296a7e923b7b82da0708259071",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "88e9633a41a602e5b829a63882d3481d3e18112bc0da9cff",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "8b518fb560a869de24be330b84a60e48e977392f6f9877b5",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "8c3ed82219b5ce824caa122936cd075839906e8c3d81d3af",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "8df98281be571d77d1b26cfe285fdc4072e43607dd793980",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "8e6583b38d624cfe487c0bb7445e9d35cca888a11f28ee4f",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "8ea6dbec3f301d7d0fc538441e0a776832f777a928c44666",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "94f563e56143c3d06aefcf8e166786722d595c1f4d83cd2a",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "99f4c9b3ae17f0f11db1ec1965778c695a021407717a969a",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "9c038d48de72e6cf08727c99ab31e04aa4da29bcfa0bcf13",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "9df657c6cce9210cfbd1229e1a32c01d3350b61b93cbdb26",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "a03f4200caaa4d88820dbb93f6ef152c78cd7b28e3fcdb7e",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "a12d1df7a84ab7478fc861b8b0221e9b0dd8d0e6a96d18fc",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "a3d447e9e71289db0d265d538e7e639471f9adfddf14cb48",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "a61971d6aebb74ace0e7c436c66e24d408c7bad423b95877",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "a6b66279eee0135505b08462e35738e68080a9214e36f710",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "a6d311b6722cdf0fd1e95f07371162c59183a53db1fc5f62",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "ab8303246d0ac5ee12fbaface313b4cf72cda733b7f308ff",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "b685812d90230eb593103d16207df42759bc6e12af94148f",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "b90ab633bbaa4cdfda68a50708893ed002d6501ee51935b2",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "b978a8d7782ef7d8702af64cbc4ab554d2d1aef0104a24db",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "ba50360a6669fb0e2fbd41a020483b9bab271b5ce69b5c87",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "bb6b4c937f5bc4434aaac7083887674a65c1a41f8f210a32",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "bc0254cd594c65959abda9aead0ab2b04eb7b270b7485432",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "bd99c1742ebea14d67183ff4332f2a72de4389300c1536b5",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "c0242b90fd33c985d1009f9f811f5de8aa911155603f77f5",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "c2a4cfdac819a761d81184d9708cd683900944d37dbc8696",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "c325a40777333d0e9c79489ab40a509f45e261d2054ea3d7",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "c6a96fdafd983c9c430e24123e2b28035825e7c4b58974c2",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "c7393715e680d82fdb24c789bb43e37ef7a27babb1da2ae7",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "caf5073d724df260e53ec2cab2e8cc627e97c0f93798cdba",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "cb5aaab1a10d7734da9f3f8aeec55f2679a1261cae6dee7a",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "cbc3f7193f9fa873108c6ccc73a558eb1d2a97b249a1f930",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "cbeec70bcfb72047d4e6c61220081a119adaa31560983e53",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "cde0dd328fcfff44d9709e0e3b6e07100b1d23ebc8208f78",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "d4f5454b64bf353d6cb971ab69def4910ee970b07733fe60",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "dc41fbf74e1c82b1902f266a75ae9e43a1605b4879fabf18",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "dc4d20da774e559790d83f40bc02e80ae9176495947a625a",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "dfac814ff0822cacb9cbfcad27e38bf53c2bdbecec14f63d",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "e6030e255f6b8c70f7b3c9faf0320d4f7729b4eddacf727f",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "e71b3d540d7b0914ca85538c147331f50a7ebfa0d639cdbd",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "eb21bd05c76ca2311382f8e825791447d89404c643025695",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "eb5a517ba6ff00fd56e52316805295e66ddef0011793a97a",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "ed4cf9cae692b961a7266646aafefec8f83ffa09c62c5887",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "ef16ccc98f78a77f8d3a6f3f9b737247600407ee898985a7",
+      "stratum": 3
+    },
+    {
+      "task": "gov_report",
+      "_id": "f0b6de4760fccf02dae411eb40e6d3e59e2559e9aa709f43",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "f328905600a19b088f0d4e91dc305b59262a8f2b4b77682e",
+      "stratum": 1
+    },
+    {
+      "task": "gov_report",
+      "_id": "f5b4cea3bba6c3989d58b4ea14b70c27bd7507269c704764",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "f5f68ded1b0f845b033d85fd29a0180cc1d1a25fd2b57916",
+      "stratum": 0
+    },
+    {
+      "task": "gov_report",
+      "_id": "fec1c70a413abe04d2f8ef06d9ac6af139f6569e5fdda2b1",
+      "stratum": 2
+    },
+    {
+      "task": "gov_report",
+      "_id": "ff191f2d1d1e910150ba1af73d4d17215693b438f9cd5787",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "0118217cf85bd94f6a5f65952212eb05e7176fd3b18c694a",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "02c6e6b95d2a200df20bea7495469c79b1d89ed560890ee3",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "034b6ac41cd902b7fbde6b304eb2930d8eea616924ba461f",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "0a44085d7963681015a69416470b86da02135ac722d6301b",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "0d6a7aae6f7e00180107c47a73dedda18caf3949666c4d55",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "1650b91e6fb722111b6461fc9524295246c3bd3b1a342267",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "1ceb1c91662d241b3421853112a91b5868d1b81fe3b88ce4",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "1d81e1f410acc77f1d9a844f811045c2cecb0fdc9e717d41",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "1fd7df3ba224e985f87e976c7a4a67ddc1012a249a542bea",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "207efa55e96afdf705e48bc57b58fc8232bb972a47073d50",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "21bc398556b5612bf0437043cd2800e943bab5929c4bccc5",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "228572a285ddcbb4947f362c07531238d1eec58e0fe0cfc6",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "22a4122731366b93dd7495f9cb64b9312537fbe85797efbc",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "232c2ba7b8bb5f22b77e5c55961d0cd0fe673d26870e157b",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "26a5366c80c3a569c474a3990f3383beb125d34149e8ed3e",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "302ee593ca790dfb2dcbfd4341817fc64f8d106f65f61867",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3056e292ff1583fe84207873be57c6ec28c28b425087ca84",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "31386c51d334a83befff8c1264657e197fad8b2885906939",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3518c800877d0b8cc48ca575de745502b472a139564ffa46",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3a75aba6bc2496016339474aef28ffdc9dbebdc00ccc166b",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3acb0cc0a04a3f71078ee120e1b7ca4f089548b7cc8a8056",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3dc3db870ea907282d3160c597c4d618ae6ba2a6bdd712bb",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3df75e9b85781f83af8d3011cedb0c5fc6725f3489e48e54",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3f17f12cfde4c677f3af81362ce1df42f949bee1ceae40f4",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "3faa54c1f192293c709684aa60c6e2e8cfe34ff55c8b6248",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "4567b6935bf5c64a1974b1089d67d176d9acac6b29836cb7",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "47b3fb2eb0b90839a7887fa2138662a58c0170c96479190a",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "480b33cc38878ea4fe81b796d09ba2d10cca554611e323ec",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "4aee23759e842807b156492356b920a11236c7ea3da20732",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "4b0f3138abafd9fe2f3a16c3b2ffd55199bc3771070b5cd9",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "4b753aee2d76b79f12f1b8708dd61bde51405af6fe602520",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "561c378ca284bab34f735f05e21dae8653ca251f6480d6e4",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "5fc84dadeb648a27c3aaa64698a5bec5d2ef23eb32e22e44",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "60ec93a22fbcb65eeadd9f1d2b3c8e4ed44d3a2c4285b168",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "6320310adc4a826b1bb240c63ac1735b7b29e93a59782364",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "666b2401378aceb59c9a4d6cc75b006f7c6af8a00c7d6f19",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "670498f9d7fd2582c5791cad2fe212f580d316fa49a8a984",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "6c64a81fa526cb96d0a191d9cbd85a7e917b5d4f03b316d7",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "6d8f9be94b67277442c42aa9b437edaf901efec0d0959bda",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "6e541b3b8fc7e59da0da6548a17932b403b2e865d4036982",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "72a769d6d0fd1c5c90974e60ab97e88e6853b9115a7fb85e",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "7528b0be35e8e6007f07c98b9f2d45ee1c854298134aba5c",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "77a3188a3b97619e1661cc289bb1a951308223219592696b",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "780b1664552881f2c14a0d943e746855f83709a5399bb4aa",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "781060824875cb0343a110f5e6f83d46e638cbb89e2ad7c6",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "78e73e15102e688a5b5f43155b11658907db8caa30fdb16e",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "795ed5382ff9378f90123aedc2b638c049411295c5678466",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "7bb5645d62fc946b46910757e007f59e87f52bbf8535da58",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "7e525340152c2f4b26d7fba85c680dde7b75af77356a7c22",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "81d43196cac0effe1645b207f826a30550efc3126c35371e",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "87fd3f0590498461d595ff1823632c79b66cf313cf55fbb3",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "88b095fb93df1d962625daa1796a46ce4721c316b0ab819b",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "8a5d7c131d291d2c7cf2c20ea36a629f969402e0c50a8a8a",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "8fddd32ef1d88a5f8fde49152fc015eb80b3d60d1108d073",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "9336554e511e88766228ffa1acd1c6f82c9a41046514c253",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "963e90eba94bba5bf5cf56755032d7bd4a3e4e225d3b8d14",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "97b31d6d7a9137c220726ad51a6dca3e957e2c94ce5e65b8",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "98bf7e9946e86278d6d2b938d751861981c5fe14c356ea68",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "9fe92e20febe504670266d638939a94fc57c3cf8fe9cf948",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "a16ac581bde4459861c8681858b07f82363f66142beed4c2",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "a18c0ece7c2ae88d2f9f3ffc5eaa13297a1b5d0125a172ad",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "a2bb6c8de2a57c51b35e9d5c005cf46e1c0457f4086ef77d",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "a30caa5dafcc37835bfe4093f129017adf4c814e9016e10d",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "a7c311f9f6423063e02c8236bdd83cc8059fcb9fe78b4fff",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "ab016faac478c4acc6e9ed3ed87f9e29dbed47fd946be244",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "afa4eccc7b711ace3270c9cbcd784c971a4f0f8d22629ebf",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "b3647c02310a89ccb2822c163da3bead1ad3cd21948d4769",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "b4dfcf1c4f152ba5684531d0eaa43f33ec5b185b92a36884",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "b524574cca42824f963480aae00867719108113389d087d3",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "b785963089bd7f81ee294751c688af85bfe2863dba623373",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "b7af427ee230063a2aabb35691c7a81670c0b7e85ac3b7b2",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "bb5fb55b76b2e47a59f48907aca9db96fafabd5b874e83cf",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "bf8ee342564ae21a17b169023f83a20220a63198827a0232",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "c1cfe7334235bf4a9ef11293d8be2d4055a70ac89334be2c",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "c5f1f53de09eb82eae93ae68a9581141a8cc8f3df6851926",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "c9ee71b5dc7f5a4538d7727c95f80c174d3c9819dfbeac5a",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "c9f8b2166f7c44bf2e0843b2c77fb9fa5738af275555ca73",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "cb677158d6f710ab0cb440b2024cc61c942a1ea4a963087d",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "cb9214532284b8202912b1b75592832daef0b109593185a0",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "cf16ba255ad4b7b0fdae56093ac7d5fb58487dc24f2659e2",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "d18fde9d0b8da2a2febb67a679847ee4ee3259e85a9565f4",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "d3249d0550c7105bdd4ed60c9ca9d955db08d362574c2086",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "d6fe5bc54941b566b3c88598bbc459ee4d7098d6c6f22c4d",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "d7d92c85b8becc33e60fc03507933f8eaf53b5e1067286de",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "dc14a859291c1d678432626f6f7974f8ecca536f4b7bdd6c",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "de89026c970fbb6dff04176107b9cf20407d155bc1ae2eec",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "e0998dbc2db68c7b18adff7fcc67081acc865c974b721312",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "e54d1e07a1fc2ce2afdf7e75f79561d8fe0abd22f4d8bd53",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "e7875d33cdf7138818681e7bb2a13310bba28ea94550d64f",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "e8ba4badc3c5d30cc0942ede8df86a72257c492c07025dab",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "e9b828ee7169d1978f3bcb6de5bbb0f54f9ee3bfc0ffdb8b",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "ea58013717bdbe9f0bad1991ed03d1afe3208bf514d9a2cd",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "ed6c85899d2a29f6dc8e02ba62bc8f1b1043a8c135fdd132",
+      "stratum": 3
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "ef245cc27251f559f3cd900c11c7bf9f303eec3c4b346802",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "f039fe9cc81a0a312f9899beca2fe26b710bf8c3aa23a4d9",
+      "stratum": 1
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "f1ea70c4e2c13d2fda1feda75a72a345c0e91f083220e95a",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "f536646dd72a8a4f5ebddec61a67b8319dc9187d47bb7fc6",
+      "stratum": 0
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "fbd2e6218ec7c8fc1a90b05bf6858a15d376704a278fa79f",
+      "stratum": 2
+    },
+    {
+      "task": "hotpotqa",
+      "_id": "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "01f0d043830d266acc4757da3d85f78ced040ba1063aa7fb",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "03873ecbb96288a84c3d9ea1f5a2a718188d2c8a0c5920ab",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "07673406347dbc81c33565aadcb582257991cdab25eab669",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "09ae4ef8effb51b554602ffbe68a496389bb548ebc5983ad",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "0a0acfe5a6238a45947c2e198dabe87dee8487c858569c30",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "0a5fee26c27c916f5e6a6d4e21655aac2bf96a3c71502cab",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "0a774cef85a83037bcd6fbf761f83707f105e2ee3118ef09",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "0bad08e092a4b3c97228cda53b001b7ddfd62dc3a8be077b",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "1d26c663ec47ee3d35774aa3b47622ec574c5ea151b49857",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "20b813f30f59822e04edffdae1cdbf1b533dbdd72c1cc321",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "211036deb12c17fbe2d6904e590bcf927cced0a233eb0c78",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "227b063979c62ee1de7436be168450b5a7712a7a637fa6d4",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "23da8d9de20f882d02d5c855b1322a6bc6b13eebcf69be20",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "25a88155c976a139f0f67418b062d4e28ff8b66c2718bc66",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "28ce5cf5e0beeb47248c6cba20ae17fa71d60d402770d464",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "291eb52753b18a31b084cd6c13d64847dd010ab270cd7bff",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "2c8143e18e8a59b4e401fca8446e57b31d54c7fc033009c7",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "3149648eac16b892c2a3b92e78536acd7934268336fc2d34",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "33a191efb28d5b529c26b622495441d20e705cfb2dc5be9f",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "3478f59e50537de1932e70589d61d1ffd7f3cc98c321b79a",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "3577964dff527ef6068237089eaaf8be6c4ce4aa3ba45df8",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "363a7940d934ec4a64df64a51b70cb62268340fa89d647f7",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "36ab3dcfde1587fd327a15d56d7d38fb65b8104458bbcd00",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "37c8cc83faf991e5dab1a2d463f96ea1e173fbf645387307",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "397181750c46cc7bb5cfa79f1f6812770ddf55fc6dac89cd",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "3a16af734adf48dc73f6e28cfaec11262bb343e3da134f90",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "3bd9b54a05c3a1d9fac2ee41a5e9f728a8b777e66409b700",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "3eb19d43291f949e184ce7a5465a8640ad3cc4cd277ab5ce",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "45be6133b10843a59b2ff2272116e322f7dd795025749020",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "467203b77592a0dbc3eb517669aab5cd995bdb6136767dd3",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "4673929404a475d693820dddae925a0b49797eeb5da4c706",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "46847858f2d1579242f46d971b4229d6cb8d79b8a5dea86e",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "513f349427eab3898c563f007083539809e961ebeaa5b59d",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "51cad9bbad6cbc55c69a6d0f523dbdfc409b670b50b64d77",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "527be9dcafaca936af7816ffc1b91056d113516e8acf4806",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "588825a49d4fdd244fc2fb3cce5086b306490b945a3bc787",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "5a8b582269e533bdd34babfe47a607fb7faa5ba65cee7bc8",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "5b8e2643405d58c8009b6c2812341072d705748a64e8f971",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "5d5f9a55f0ca5e209dc65f2dc23ceaa77d3050df01057941",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "5dbe65a9966abf6a6fdc04cf78e20977f8d24df06849e8e7",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "5eb2fab7c77b669d9d20bb243cdb60fddafbb0a6170b9d88",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "5f7f8ad03839f70553f1bf1189d38d53af0f00c6db0c9584",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "6261fc22209c7ae19b5098f7004853c527e546aedd74f793",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "6632f438b48e38612c7af5be064f73e8a4b86ead00fbda69",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "6ed48ea127a5e3b151e2448bd64dd53c427087b78346f68e",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "73339a8013cf28c56a4c1187df921540e969f355e17c82b2",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "773a363f2c8a3fdcc084a85466fde2a1350769f67776f1f4",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "7850286a4534f85c6c1e090310eb4027cb5b38c4f626ff33",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "79bfd01dfd65567d16786ba83d96abf2c1f32aed45f161f0",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "7a221b8009c1d73293e9a45c3c9dc18eb109dc4e8c6cef92",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "7a6b465ccf619db236b9ebaa5024b7f2602fd097e1f14af8",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "812a9c309ebcd63dc97a9d9c993e5afbcef9d934b3a428bf",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "835d60f6bb369f4f9e5e17b7af239e5a16e37bb40847519c",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "8c9bb2b76a046b253799f5ca041ded912c0cd8fc4381f3c1",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "8ed6880ab3b5c6188940a9999bc369708c565891b8d871f2",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "91bafdb949e83b9df31caa1198f61d205a6b734664bdeee5",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "949612e418b169f935d6b0410ff5626ba21152c71a086f2d",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "9621a523cfd2361541d82c5585397ca2326e223496d5585c",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "970d266acb1e58959ce93048f35f32055064fc1053f60014",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "97d6976069558160fcb06c6802085ee52a6ef637d5832a1a",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "9812a3e53ee25cf9a764b1de80d781f37d829475a8bf8980",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "997526c4ebbb7938e65ea14362c83fde9d979401f5f5f445",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "9d639220f2ae9cbb3b86c56287371346450159efa5afc251",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "9ebf3a9f0f2f7e7496ccd13c44ec7354a4a0230fe1f15f47",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "a179ca21c89046426dbe560130d12a91ef853ad8e707e8c2",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "a1c2bff96d6d3cb3e23f9ea2a0029d635c3ebc32eb87a05c",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "a35dec5733725ddbb50c8215f4db5a1bb8d03ea5bf6f87c7",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "a80d3f058a72bdd5747b39d44c4b55204d02f090d3568cee",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "a8df204f2a859a703bf766e6567ed3d50e67fb8e91bc975b",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "a93d814dbddd20576003b7d27ccabef85f5258c0f1c189bf",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "a9f806dacfe9f5d8c7b09f082dcb1b2d02bd3ec0647bbbed",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "abeb767e6c37cee48470e6764ac480ad487fef3e3fc93bba",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "ae0f2d60c0cb9d0cb36a55fcf60b29466a441974ac234dca",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "aebc1dbdefd0470032eb19b36673cec2767fbc28f3a13fd5",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "b293cf5f342371e0bf71c2612684f816f33409393283da9c",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "b519f9921c8764941f3609154c5ff4b26d6c0630555f325d",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "b6029cffa6f017e686e2303165fc1ebc437fad4e837e5e05",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "b8a0388946b2d3e0cf2a7f1db681ccb8c70cc44275b2f173",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "b8d674585c2854a71ff59d091611a1181f7327620a70524e",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "c2347b59144779a0b7a159df894795eedab94a268ecd2b43",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "cb8b4b2b743ae5c5feb0a78bada007e175140164e40f5a42",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "ce9e73e7e622c7688ef392b99d6afaa87bea6b138e34fa82",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "cf6d3d1f0f07aeb719a37db4e37a1cd437cb894df0b12bdd",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "cffa07171638f2df3007fc0e85a42300f465b867bac1df90",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "d5dde130982bcbe6f095c65d1d5a928669bc3a458df26cc6",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "d7f7bd8bf110178d86ce3ea9bb27e6f1f794f60c3fe3a478",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "d9359fe4b11ff3d0cc4c2102fccceb75920f6435962b6b84",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "d9e11801221dccea3ae87a56625d947443bb2bb387b8a83d",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "e212994f82962f98d4e1be7a5678cfd25eacb4f645df2198",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "e346c1259b04562f788d0e2865564ee2ec42aaada9b4e031",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "e537367e5f1862611742bd63b5d29acacd7963cc58c3c0ac",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "e745ca2cc98ac1c0224978f820c9902c973ae8afb16c93ec",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "e78664cfc18ba1345c5f345deba0b09a64d425e203bdff71",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "f18f638df2a7be9849603948e255d240c5646454c2a0a5a0",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "f2d519e85b596a21571ccc0da4dcf8098c04163fb6b5b321",
+      "stratum": 2
+    },
+    {
+      "task": "lcc",
+      "_id": "f8ded3af8ef3545db8175306e099fcfdecc9a38e3633b747",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "fa471400c4273aa3192c4acebefee0003fad434d98173787",
+      "stratum": 0
+    },
+    {
+      "task": "lcc",
+      "_id": "fbd2ce3fa32ecbd53cedd8e6e94c4011c99d452dc926cd2e",
+      "stratum": 3
+    },
+    {
+      "task": "lcc",
+      "_id": "fdfc363818ce22cc623b576870180ec881f0a75f716cd8a8",
+      "stratum": 1
+    },
+    {
+      "task": "lcc",
+      "_id": "ff129ecf1bae342708a06c6afdaf4c0c520b36db7f9fe934",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "01fa07441b3a201d278f9bc2c4321ff38184bbcc53cc2a07",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "02f3c52b9c97e1d847f84add191c5d17f8412d5a7f45dcf1",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "07d321a8a8ddebf0f9b048e62e08500659e58b42030a95c3",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "09e7e0e430377d6a1e96c36a62189fb2f6f80f397ebeee9b",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "10d31f39911cb471bdd485cd097c2dc8a8d3ed55fe39ad38",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "1557ed14965abff444449a5577d63f6a869a3bb1cad1a58c",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "165073a7ed8d203d589c0025aa3fa61840d643ffbb84a7d3",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "194a6822605355624a6d682dbcba403a9acc9603011ba828",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "1c367b928295691393f7d2a284a4e150422649fde123655b",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "1deccba67691ecd5074fc4540cc2adfdf1baeb27a69fc3da",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "20ed2275045ab2f20875b16977819597bb3f9548b9bce563",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "24ff43f78608e42fa66481b03be99834dab37d79dc1d7cdf",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "2a1f4ae2449c2acf522c600872032ee42819d41f76a2de2b",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "2a906e77215a3bed8489f9dea881681aaba21fcbc57581cc",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "2d82696987223e044b86a65a270354672010d630e33544b7",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "2eaa56bba3e097bfb1918e4244f664d5af0ac2b03b637ef2",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "2fc301f3154eefc42ac1957044029765463ae50496b3599d",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "3034a06549d02f0388fa244ed45d1a04679781910c7a21eb",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "3180cae59fcd1efb0b792fe34af1e96770e0013807d50026",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "31825a24b5f3c14f1abc29af97390e262fab0fa4cf33fd71",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "35255a988c0b67f602a22e118f57eee6b1896d3c0d25c5ae",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "3622432ffcd2024f42503a85dcb4b1c08fa904a2f821fd96",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "3a6e7bf1a8667e8e50f087da1595baa64454d442a1a5b13b",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "3a9f4cd0f791d5985877e717859ee3e599e34ef4233c8e4b",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "3b2e2df257ef9766d2cac6a035512d54a541f2e43a4354ab",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "3e65c7d99ffec49fd5de3fcd75f55dac918618962f55e4fc",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "40b293ec6da9bef457462c15786b5c6797f5965418fcfd77",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "4242a257fb1a93126a0303219f5522eaed882d0c03c00787",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "44d31c46684fd34c08c4e03392b34201c8132afc5c6dc46c",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "49688f794076e4d61ba3397760c5f260d66694a6dda193e6",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "49cffcbb091b9cb440a422250974ab32ab168ed9d9dcbf50",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "49e92e78ecbbfd385a70690fdf82658d1d114dc9faa63cc8",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "4ae00c1696876fc0330cbcda613a68a8d7076675018b9c5e",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "4ae226f648fee103b79d42b829396d7f35cbd55aac716336",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "4d1e672b7a8063288ab55afeec69bd6426033a90b81a5df3",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "4f89b9d1c6f9ae68598b8514d6cd998a588271872d1fc4e2",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "4fb44430fc3aea53fff67dc7cb8b0ba8849b9f0a5a30066c",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "5499ee3d7ecccafe5fc6d5689b8482c1ddd1e030d0f4cdbd",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "55495cff2c7e4428e6289fb921ee949afaa6f1ddca2bc5c5",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "5585ef3095a794adfbd8696bedbf89ac8c32bc5e97d2b0b9",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "58e053e7290428853630fc7b71a16831f0b061b384b71cfc",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "5aa0a5907de5cc7ae2236d2c2ea85cc0fba9aafa8000d821",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "5b574827b428513659fd1795cf711775de0389c52acfbbe2",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "5d636a8d756fe51d7db0c60e4b5b73f789309a25e62417ae",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "5e0337f2c813c22c9533897dd8fcfb9437dbb0c54b08a344",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "6188ef2983f3f445bd91485f00e29bf2a27d97a6cb574cc7",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "635abfcefd1bd8270c1cd5bb110cd8c83f2fbb62899e657f",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "648bccaaa67271142018890ab6f19abd68abefbfb90ad795",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "6795b842e5a4cb72c3f93749b20d2bca9dc4b96fd2327729",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "6af93df62d5bae50515746291181a39e7d0e7bdbb3150c7b",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "6fcad0da8f4f30ec2136d9432f9f3afefc5242db487c06ee",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "701da329f6178015a4915347d3c7fffeac15427227852cc4",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "7355e5120c71a7041ad886fd9ae11f0a8209260e463603c0",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "74d15cc7b26cb57beacb7bc711755cf5d2b4dca8d7dd755c",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "7718d2b7aa8414bded5873fc0267c228d37ff988b4203188",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "7840f91c643dda99ac32235da720f80903f78de4393ab408",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "79b2900120b0dd5de9e0f182bb0be9968603517a0e4aa2bf",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "7e33aa375f95bc7b58a99bd2758751d04346fdb40c90e33e",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "81d68c1883cdafe3cd06f95700f0caabd3a07d4e3f0b6b4e",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "862486acbc407c9393f07be8d024f4636fd10418a1c9edfe",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "870d882bf3ca7872472e9616aa87dc8871e722243ad4c3e9",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "8a0a6aa8040fdf340eeeca42130b8f3ad6b1989ffc3bea02",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "8b97adebd90c3313fa7eb5ae877bd01ca5fc9e36e0098857",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "9113b6aa11431f9fb1fb9cb10cc12c5b14c63a7e3e8a469e",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "93fa38028525e2a7f82de76c58cc3855c2e14a11ac806755",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "96ba7321f31f1e7791d8b8b233be77a34dcb873be323c9a0",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "9776b3470c4b709a980f1bb88ad724396e59212b4ecee62f",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "9b327796354ee5cd1513efebc1e7fa2e5ca31471e7fcdb2b",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "9e51e30fb3063b8b4b7f5e23fba30fc6b8c10216d724428e",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "a0571b85c8a1d6d669a99b515568ef0f00d903ffb801862f",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "a33a5faf2240f04e23ca851214d3be0297e84c0d44f1219f",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "a6da3b3b2cc8bbdbc4454c53074d7ccf4c8e092ae04a11cd",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "ab888ed5ae9f21855e14c478130e0c58afdc4260d82e1f7c",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "b6a484f33a9d817214eacd747b657b743e7947a245ffa6e5",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "b789904ef73ecece88a2895495f07dae7e62dca902ff81b5",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "b93536567646504267a045b3f89e5a3b5f43222c822a9eaa",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "ba3892ed87002b9b3b4e9a2f0877bfe3cf40ff914b529f33",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "c3b0a367221b432d0150466e60ff3a2428386dc3417bd42a",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "c4707af1cca46a2473536cfade064012542a93892009035d",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "c4af14def5df38d2eedc972316d077547529ed5885636d3f",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "c6310da9962d623a5fe810e1035838d9bdb3bca9c4846a26",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "c6329e65ae403fba3f0b0fc83e06e37483d2091049187260",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "caadc4f6cb84112de819ef9e101db674e3367c7902d20285",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "cc350d0c2d864c38ff76f5a8e30390e7067d69bbeb37d484",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "cf5a86d7bd9ce05d8f1ad8c4263d9f1bac2e35d1a367240f",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "d0b5bf43f0c340c83001951c8ace563be37e9eab856fc430",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "d8bd92479dc9bda41a48fd4c7ae60c70408f8f20bb2cbb01",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "d9b36ab939a0d017abef22375c347b01c324854d8b878f0a",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "dce037b41070d4bde52e7191d49f0e3982e2a959a36986bd",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "e04da105f4ae719a568a946c3343d3ad63ef673f9aa754a8",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "e56ebabb050d77ebfaa26e219fdab56cc348b42543aef4cd",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "e6187498122694bac0ef95c44c4f3cbf7dcc3e8b68585ee2",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "ea6d4d665af44ebb7f68b759962291babcdcfc649676a936",
+      "stratum": 0
+    },
+    {
+      "task": "passage_count",
+      "_id": "ea84eab51b2c88087624e6b5efc049b978c9244b5c56190b",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "ec8e0027fd2e0ae0d8daa93c4ad66fad61e788b12c402e58",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "f2883cfeeaae5e73e35cab529b72dfc8532ccfde0dcd904f",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "f73256d61a479eaf73397f77590f75fcdfddf937036d3f71",
+      "stratum": 3
+    },
+    {
+      "task": "passage_count",
+      "_id": "f9beecbce00e36d467d278fdf96925c919df1f49edcde1fd",
+      "stratum": 2
+    },
+    {
+      "task": "passage_count",
+      "_id": "fa9d5e74b045c3410dc06bf543c2694f5c39bec80300cfb0",
+      "stratum": 1
+    },
+    {
+      "task": "passage_count",
+      "_id": "ffa887d0def32a27a6df07ad8e815eac359e5bd7a58d44b4",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "028fbd7c0f326ffdf1bebf0859549bb90d96aa9b803b926e",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "0a9b8e6220e20bcbd1de72d117f8e987e2f99f00bf1dba0f",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "0cd53931f2ffb958264a415bddf98b732832def3997916d2",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "0d31a5ea5cebb18a1cde1130c38e9e7e84bb9b08c6c6e982",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "12770e16fbd9c64011ecbfe6117e8b96ccaefb5176c0a57e",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "137e146ca66b49060838a6f4667ed2871c6a6c12ac83fc5b",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "1f31b83ce91f9d99d5a93b2af35e02c8eddb5619018b168c",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "1f7987b7c7a14eba9fe978296c1704af5c27aff2a0bf0ff0",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "1f9f1148ab9f65a9a43ff2ca02dcfebfda9dcf59f9fdedb9",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "2024cb6239c0be12fae84bbbbcca6bb976a704c0bddb305b",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "26bc87ff0919083971d7e039919c26c998928645fb904dcf",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "27fc8231a08403f15b65d1dc7bdb4c64936344bb26697d1e",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "2bfa592e99c26802008ba38e6a574413d32f1c98906171a3",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "307ca2355603a3136fe382df61d1b83aa14ba1a08331304d",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "316c9b38c2cb04fac170f2240e7042f5ab2d8084eec3cd70",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "3570430028ff232da3619ad4dd68c8b50df20a137e92c899",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "3904ff19a3fb00b1dc090b36de6a31b5a1f609402e6d6fdd",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "392e4623363cb01f1a428a492ce05f275522df46f203bd5d",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "3e3274ce6f6a2578c1a0940bebabba18fe125f89266acbb9",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "3e51fcd262bf33c63d4f1c43411e5eec5bb9fd95927f49c2",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "409515b26e78f0b9db30348b6f915173774f44aa45b6b18d",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "40d1b9a01d766f2f30c52a4522a1f486a888156e7ec03da4",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "419cec5e49a27872fcd6a95a129e248363c8ab375392af94",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "41cd55851459af4c3ca72a2c4949451777794cc162e3f4d8",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "44fb4f052e527a75773941e1f839d072fb0ac2209d426ee5",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "48c8b3dd6d31a37cdf2d399a79820ce75777823657d3e368",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "4990fa084cf8619c119026d36dfe6df5929260f0c0ee4998",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "4e79b0e55e463d6c664a2a8b867ab34513b278c40bf9da27",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "4f0b9312db54583bf58e3429e594af423bad5564e61e5a91",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "5096757b48e895ad15b31e620bedd26e5ba11406619bb23f",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "519810536eb03a3adc994472060782fdde1f57cc793ee53e",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "5243a22c8d6bf2de56bb2c824eed8a635413421ee8c72324",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "524b876981e9c000a6129fbed44891de778cdf383365d0b7",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "5416f637bed37f632213f94d77c7e04d5c0f6b1dcb858e37",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "54efe13a200532d1384f97b2e45f4f61842bd11fcba9ef2b",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "55461388a87dc6b664b478eaff5d992177be5a4c9a63fd2f",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "576c3b0a453922c2b506630f24eca8b155dec4b415519619",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "5785f8037b30514d842d12282a68f5e14fa2e061264dc415",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "5a61c459d1ed6095d953951f6f1a5c9cc73c81fc09a71576",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "5dea97cd23a5e9f4844f3f42218ccf4d547944a9a11825cc",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "607bb749cf081c01e18730aae6248370390dc014dd2f5b3b",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "60c1a8ff2b2205288d3fda80e3759674754bcf101740e583",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "62f44dae51918c20136d2cfa5469d680f04216926da0ff93",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "690c4fcd905bedb060a4fc907c6919c2df35561eb9127a76",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "6a3df141172932561648bd50ffd50c01bfb5ef28d3a15925",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "6c982433659ce5f5ab0aed1ad2f7aaab98da81d6f2c884f7",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "6f3c4f24a296b2d2eeceea8bd592d0324e95ea84f6d9e71b",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "720aa9a26dcf4914e5b093ebf07270de30a752cbda9a6f5c",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "75e72cca618c690bdf8dec94ce196c2b62e4aec1c4057de6",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "761dff7fa52f3669a4899785a1a61aa1b419697ef5186ae7",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "788dc7c33a28516fc1a7653945b4664eac0b213dfab95d93",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "78c8d1ac1a497db2bc8450073948f47300fc868545f6c748",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "7a19e7f9b13931f23168828b91f39266b978c09fadf83e68",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "7aa5079a3da61519b6222e99facb244db1be904e2b3d0815",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "7b445742fe953aeb1f3624e7ebfb4363b39c4da5a96bdb56",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "85cb68983fcc77140e76e3f68f27bd19dd6265c588d6dd6e",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "88df598a6f2c492ee83f53f3a21f33e4b8e51e6088c378d3",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "88e4f74376126f62f0f422c2532d2baaaab48998509bea6f",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "8900dfd4bf8db53d20dfc3cd68cff2c1e52b83f55fde56f9",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "8ef79d61d06b7273cde31281fc54ebdeb77f35f160123b92",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "962c3a326d5d38b018350a3ebf2fe641028d35e77bf31505",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "9af0c218aebb0472e115cc07d992226706e198421f4c0210",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "9e9ad1e4584e23efaf805b95ae854ad3e1276e5ed535ae59",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "a10166029c977a434aaf91031ebe459b018e779612d15fe8",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "a34f0a41b895c4bfe3be6d95e8a318b744f9d220260f1ca9",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "a5c21b47bec87e94282d87382759be55d8e8cdc068d23e1c",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "a635f6f93afd73e1544bd3858848bc45ece77c07c9783176",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "ac2313f556b6b26fc0df273477d62b8e34889e10477ab50a",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "ad6735c4347fa03f0a3a5630dcf69a91176eab7656dd6015",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "ae0aae9a66f6bbe58796720b3ad135dc4de3a0f63f51fc0c",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "aecfed8ea782c2bd0c97f1adf2219f5dc09c49e95804cf95",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "b318b295f09965d5f193a703ba8d4086306460e24e186564",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "b3b50664aa10d1a972da79a46bfc5af0ed460d0344c4f5c6",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "b4094bb9bffe0a5bc42cf01d9f29705dd30f74a87ee13b3f",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "b594a34edd4ae4b8228025fc362691f2d953da10010a543d",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "b7f8150c889af8225cd32165f4f1e0727f4044e35b580b43",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "bd8025738b45ac1ee64795553d425fa534fd464b15b9d60a",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "bd9d3468c50000f39e476ba33358347ef358d49f2424458c",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "bf68b26de857397a8131824676d76f187b079b318c389bc9",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "c07d0c65aeef23c14a6857871339563a4347d0d95b8954bb",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "c2111801350c8ee650693809f47925fb9d1ca6923bd732b4",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "c795443150fa323af09da5a7a90c92df40234f1dadda9c36",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "c977dd171d2f79ac6ebb9d8a7c6bc58757abc25ac9cb795b",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "cea4e7b4aa32882ef84a2d08b2da9df610d6ab4d6f0928a1",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "cfe08e061279316727878955c6b59d23911ee5282bc59a90",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "d0ad36dd2dbea671ed11059257cea20955866a71c004c877",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "dc98c26b2814e005d231d44ee3be96e981f56090a3ca8844",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "ddd5d814d5b763e7cc8c6ded9f652b401b2e42143c8d3670",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "e0633918838e1e5495887518892e4bfe0bbbe12c5d5d1a40",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "e33407224df027493595062818ce0116176b0b7d6f812f4c",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "e3b6cd257432992c183701a1d4c474965b06a3095c8eae2b",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "e40c5d61ecb2557ea47573b7eee9ffececbf282e4d6f006a",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "e4cb26fd37b76ec42450c9b7f0816cbad7b40d7a59864b91",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "e654444bd1544d0766b1afdadc34615218d2267268b18e69",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "e756006e7a144820a20111c3cb09a7b11fa286a613232f8b",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "ef028af7d6d2cc2dfb6856107b5bd9b993a9eba65945dd74",
+      "stratum": 0
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "efcf3ee65d4424edb335a406492480b5c709f4309b8b7849",
+      "stratum": 3
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "f95518cc0b5f13c2976112f5bdf7b59b3a76a5a043e27b61",
+      "stratum": 2
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "fe6ddc36d614820497e4a2681c0b27d7fb6a26100033dc77",
+      "stratum": 1
+    },
+    {
+      "task": "passage_retrieval_en",
+      "_id": "fef54ab1ec22345fb27331b917c16a9e3d0cfa9b45134c65",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "021d8b537118d33026257c7aa79d0405d126e2d35962d221",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "04af9dc96013a1bc7faecbc589f7ea5c207e92c7d9a3495e",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "072d3de1a7122730a13a31db3eede4113af2d920814f0aaa",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "091b4028a3b5e9d8248c58f17a62fd16c878da69693cfbfb",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "0ce1ee7ab0f1557704a9d7f937e6f5182c665687a3e2b0d9",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "0d39f8e4a71796ad340444ae3e5fe23b51beb9f47247d8a1",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "0e83a6f7ee840931e1851402cc87bd34f52fe8bfa4dc1cab",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "14e88916523197e066dbb743339685621db47c4beb503abb",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "1614ea21f8d039debfc655015f8133d0ef220837804ddf62",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "1a1daeb5809cde7c7131d972f42ee43654a378c78d5182c8",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "1b96562949f4722fed7766bb0be032ca10cb98c89192068f",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "34e4bb298d4e2c19c2fce8670a00196cddd9f361eeb09a9a",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "36dd6c4714fb80bd70d4dc3805324eb2055fe272b85fa5c0",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "37f06d3a413beef1661730ae1049e7adccd6308032ae1fc5",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "3b069a546d5417be546f57d02981cf5ac68b4d3d6c55624a",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "3bb91d7f22ae15ff9fc6475233052ad0981ad7e812f7eaa7",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "3ca65b23b3cb316653709b469b4a9b42b790e0350c76ae1a",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "3dd2d62c046f3b559c34003f570ed35211000500b8f0145f",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "3f3d64d45cd4761fa7a9da94fbc4c41b27f3a7b856117638",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "43279ddf85ada1b163aa1b316a4df1418957058206501c26",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "43ffd7775c3b4a541e227c120bffcc7c7b31fb184ba94d69",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "443d051a54d96c296d9135dad3794d09f89ff91d6433d092",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "466bd29bcab1cdfdef327777808236bd2677e2a54414a32a",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "4a244628cbffa02d2240d412aeeed45c53fec95e66595a00",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "4c9552eec5c238657f8ed5237bf66067d3fdda2409a903b6",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "4f6f6dfa672ed697a94d1d1ee528e50645f01f568707b0b5",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "591249c5522d87dcf4eeb6e1fc35bbf56a2290d23c83544d",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "5f00d4f6e62f4b99484eb78491f803f8143cc1b13ad33816",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "5f7af98db66df4388108e26cde4781423ca2580bb48de4fa",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "65e11f98300887fc3b0d3912db406f8d8825d3f61c7a12a2",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "679cbfcf05ceb304bfbc0f4ea24597aeff90611a76a374a2",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "680ef767fe2a990615d0bc1cb1bf5f7d23c8766209138826",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "6b9d0c1e63714067fc0b54c024dc065e63f64cbaf44ab4d0",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "6ceab4edd1d0e37d217958e7e962697124ccb6a4f449f4af",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "6eec5b0ef38f64f6a545677f730b4ea1c980db6d380de966",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "6f949074854fa472b5be66cc1c3cf9d2c3dfe301bd437515",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "715229da03cdd7077f0ea02c5b4f67489abe24d42e4ece22",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "72bf7a9599ea8ea1cf309f0dfe07f16f2e05d59ff82f4a37",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "757c3e92861be1ad45a06d157bb10fe162bd2163bc3baa6c",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "76f663a13234c9da9f1d78c72b52d73ab37da0977e0001d8",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "78ec3790de7582388e6f9f2e428ddd2f6cccef851a8fcd57",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "7e339da53449dbd58a1e815d55e440e712af6a1950f342b7",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "7fb2af0c4759875dc623bdfa5024e13f06a9288f1930470a",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "7fc2e4d78ed71fd9cb767560f9f8f69124754bf212e2e3dc",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "8595332098adaabcfd8ae199f754a9b06cdde08cdd4cc64a",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "8861331a4438449d0fd62132eff72f24413fab1daf990780",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "88d89e5b02c860bd1fdac17796e2b6048a6d2b86950c4c12",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "894a0e08b526f2093c854d91c680190c898ae6acbc1ba131",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "89a4fd3fce6114c3401790c6f9b5243fda094597657f348a",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "8b6bf313950a892cbda035f2c7b3d8b01472ff34749f028d",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "8fa5af6a36dd0b6b73900b2ec6f6e43a652a3e7d2b827a58",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "90b2dc5aba0e95b2f541da4efa36c414b93bb33d56f2c31e",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "914ecea04fa73d3a61afe04a4dabd1dc5b80a0aa66784a9b",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "9c060535b14310dff1d863489d6ecd52f7ecffda0dcc9fcb",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "9c415874c0c9fba5d1111bf3d9cb379fcbeff17fcccb560a",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "a49d38fea6e6ffd631d227f17753ce20624d17bd8a04ee03",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "a65a814bec0bd2085660d75fc5eeb39935a7cea44abab2b1",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "a80067307d72e349f14a1f6765d914acf0b43764afe77ab7",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "ac6538e9c173ba7b453d6bf62480d56eb3761b5f6f73c328",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "b5481f9dfee2d9dd2154b3396a702c72f00b86508b001651",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "b5f62b7acf975c5454df077adf727c1bcc62985be5e5a660",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "b72f9154e71c03d0403e06e50063325961ea2ad27c245763",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "b80ef6cf65d0728f2a3a6c812d50121f97dc555c71d8871d",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "bae15e10e0f414a92fb0e943871ed25c3fc16183a3028012",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "bd9de91e4f20f4d0e8cbd1d442c97022e5410cc9a814aa0e",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "be6e56c9310a931e883d529da75b125058563bcf4d8d16d0",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "bee3efb92996570d990ab04bfdf054835ef720b9dd1c6f5a",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "bfc5d4d72997fdcc0107cd5cab9b9718777c43b86be45eb2",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "c109a25d23a8c5c95af8697ef1ac51cd3bee93c67521af6d",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "c2df5ec4b6b7dd1c56e05d6b3c0e244d0c44d68f117caf0e",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "c624b6d8a5c2cbf6ad3c24de6e42d7b1b6504fe608ee3733",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "c6464e3b2dbf1c8412496fdef56cafcccd0ccb9dd1937886",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "c8ddf1d2e1192893ee5bf9e0ffdeb6762a7a2f719d299c28",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "c92d96ed55bc5dcd92f963d3c5d26e52661b74e71090f24a",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "d0c52dceef7d3b347e2f4543e601576d4d68324e7c543a6d",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "d25cf05e9fda9bdadb01c26a57122079766a565269fac749",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "d426a2d42f3dffc8771498ba64ed0e383b91939398e83dce",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "dd771b6e98a15ceb55e41e4c6e948e1ab1248d51111fb5c1",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "e0a92574e7c31adb9146851dcc95729b585305d15cf491d4",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "e57ea6390f796b88ab34da666c6576609db900eb9d0d9b24",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "e7860b94e9aedb1f9b1e5a8839cb1424486c3f2dd69ee124",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "e7efd3969adf95459805233e580d6e0c7539a4de09b4441e",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "ea58638e132307bb3f2c24abeb0e2d07eaf162e3e1d12b57",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "ecb62b0ffa918a2faef02edcbcab0090da78c2c6e92612d1",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "ed98266f89745750cb92ebc16c941888f1b0291d405d14e2",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "ede810c7fa069014dc1b6fe66c54079ce1fe81903c684600",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "eeab2b9167f294f68d3058752acc01e1145eb7d89437d5c4",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "f0f715a6867aa0e4b6ef1eab6827162fba00296faa55114e",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "f27a64d129091a6c8973c001ff789b8f68955b8ff0ae70af",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "f3b5a2a6642523c5347d7612ee64a3378c6592ea58a0857e",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "f4aa62dcbb2bac20bc9ef1361ad811d6822f66df83f0930d",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "f545e80cf01375e891406755e35019032cb4b7621338b707",
+      "stratum": 1
+    },
+    {
+      "task": "qasper",
+      "_id": "f55efaaee938369fc4be8a430e531c164168be643b3cfe57",
+      "stratum": 3
+    },
+    {
+      "task": "qasper",
+      "_id": "f755dcbd288905ec07a63f18ddee7ed22103c45e887a091e",
+      "stratum": 0
+    },
+    {
+      "task": "qasper",
+      "_id": "f7c52845824592155b90b879209bfaf82e6a8598c9cb9db0",
+      "stratum": 2
+    },
+    {
+      "task": "qasper",
+      "_id": "fe6e5087f91071369646d9d868d784a290d0d13013292b61",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "01c496f9e6a091cbd6ac9ffafbf6743aa5319e7387a24326",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "08b1651e474c116295a026a5ec71d58aa1782e780d121794",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "0c2e058a3750f5b88206f02bf9aecd28451121027cbbb03d",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "0e2225e8f7ec8c9043081af8b54369bb795f759ea0160d22",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "0ed01f1232b214fae64b5b538e791e6dc02b3b7c7f9fe598",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "0f9368e96dde1615381dc1be9aa0f8252cbbe613d80d90d1",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "0ffea9decbc25e92599ad21fc51af41c3eda24d9ee355524",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "1690c984951e74c31f8b86c5135938418f4365bfeb656d80",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "23625b932c93b52caf7504ee1a134d53a4096dc59744d759",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "2577f8475c58498ab16ed83a7222b7142419941d3ce0bc09",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "26341aee783d9a99e9ded367172975abf2f39d62d8fbf62e",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "29bd27b3dc5f36b5e0d9af37ebe5ac75819d7507ab9d13f9",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "2c3f6a54f59639f9d0389ee4c0fd349ba8c75ef694c635e9",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "2c912ca990e82f34dc37e70dae29e1d1e31d3e813cbb257e",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "2d7446d7ab51f5e5e91cfc6c5e087baf73fc68f12755390a",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "2e714029680f4f3e0e47e17fecc1114de8bd4fe86681f2c4",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "30051e7f58ab4869cb0d06c302b96d628ef87eec2d64fa4a",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "320cc6e71b63b99f2b92a2fb92b6e37cda38ca16ef4a3c97",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "321708580db1f71d9f8fff12c1ae35b349d0160a0c2fb289",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "3557f2e7ac4e81949735d91a8dee454b98f97def5c16d078",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "38a35e48b9691446552ad525856b71612bef0c93da7bdfc9",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "38ad273bc386eca003c3e3998e17a1afb56794f452852d6c",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "3a1325d69cc63b4286a3084b9ccb0be1e8161dcdbe803424",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "3aa58f446bce7fcb56eb275886d99358c54fd6444a0df288",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "3c20063825daaab20d854f6316d64b98e5c8a99bfebc5374",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "3d685284d16e554091265a7a930d2b05300e6f9c46820a61",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "3e80cd55885a0cbe689ef3e5c866400a1ab6261785c2efa5",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "4412a0516765800018512529526321ca4a924fada9e4a139",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "44c1e3d51ee56bb2e0496c09966a0d75766e517d44b59672",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "4629a555e4748fcf19fce224d09b3c75040d4c1fa89c0bfb",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "46decc83309c06b2174be470a553c6e59e4fc74fd76872b7",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "4c1d7e30e70fa3e70385299f9881e9687a858c96b61389fc",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "4c352d84523e227d261645b0ceb0a513154e9c0cc2e68986",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "4cef52b157fa90da2563ef28624ba261f062834c9504b8d2",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "4d38c64db46619d4bb446c466b7d13adc863334384f8c3a4",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "4d8c615c156394483d329cb54bf8a99df7aec90b6d056168",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "51129feaa0df6ad32bf998c49a77bcc98b5ea4353ff823a1",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "5232371dffc5324538cb1af33768bc22511b4ba0967ac9a2",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "5255f8fb6009436b504bff67efebd701422e33fa2d604676",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "56a700676625c22e773b7f7631ef99982ba56e2cb64b2586",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "5770240f11b9eae7d4a9a8a8de1e70bd557229796d9324f0",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "5951181e325d441c3dcd613014af0005a6c50daabfc58002",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "5b08bd00034eb028529a238aeb4881c86b81a05a203f5896",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "5dbc2db3da6a9bdb08c6a8e2cbe75a5e5eea7df3c933c0f0",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "628c3567292cb09e980d4d2e3042ebfcc44f369a2a16d2fd",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "6333569542bcd8c6c934d543a514c4ca3217614b0b38ed1c",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "64e9a41ae14b76f1cad7c04eee382cae6fd178a65b474a9f",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "6a2ea7cf0cb92105de41e322db410d220312ab98ce2919eb",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "6c18408f7ccd0639feed7d0df04c35fb31272b85c23651a0",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "6c228dbff74d39025c9cd8170bb200ad19fd989c3e06129a",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "6e0eaedbec902c0ef5fcb6f6c8408969a7d353db9d9c2ce3",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "6ee2c9852cd12d09a04909c461c0bb2fe5713e3e3e2fb799",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "6ef9b5b50b66b2670abbb3753bfe1a4ebe0d40aacb54f281",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "751eebc1f9a045e89cb94eb66c34f3fa129d2c336116e500",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "7cdd460402ce68d8e853fef68dafc4707461bf156b146293",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "82a20a9d36627600ffcccd4aca8bb1923d8fcbb658ab6b76",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "84c3d29d23e375285175caf2b77fe29e6989d6050b2ed151",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "8579ec587c40c2c562a4cf69c8eddcb9133b1bdacf585d15",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "8684df04bd344a18f0767a3276fb4d0848b31db0ee52316b",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "8793ec1dfcde4d8e9d70d92f7427ae2138e43883d35a61de",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "8b1565c7ab08cc53f1efa1e359953a8df2f700b2797b7cfd",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "9035e6ef4a0e54ae451cfe04f315c2ddfc6f84ca98946844",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "90f41f128c1a72bf88a72dfa04a77b726d6993f4379ec4df",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "92498ad4ae3a40e2277dc3b13e15ef0b501c7dfa1e4acb02",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "975d4e997974135de214468ed968e79573563f68e352716a",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "983c7f84afeec57ceb63e749e946f5488d80aae5a17d162a",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "991da5da949c52e8ee10d884e5816ef058c4a5acca503efe",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "9a93e7ab3a55fbec9e77e1d132f83ac514291c381360a9c8",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "a0757a5b028f7ee51e64add0449392f17916fbcb3ce542a1",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "ad4d80c521d649265c6ac0fb043c614695faad73b5d44372",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "ade5c4dcd4a442994f97e0ec271c936e2e00bc66516daeb3",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "b1ec1680b7b16c8dd4518e141d376a45572111aa1fbe1436",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "b83d7e101f2aab9b4ebf02f02ccd41dca171191be9ef5cd6",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "bc161633b40e517e2753f2f8e64afaf951851f316df3824c",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "c0397164ffe22014a21e40af053ca9703cdc78677d20472d",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "c0534dea030f2e295fce90c3249f37a019aa216a8716a032",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "c51d91b59219381d853e798c0af85cf38754d61186e33b2e",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "c94b97c772d9dcbb690f444b5ded279f02fc875f28f3daff",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "cab36b6595dd8d35dcdc7ce577079595de37784c10292561",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "cb5b1672ca426597251b6def8cbab8ec5249c9662a0c9888",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "cbbd3e6a889f75b2b93a57e125690b10a6ca00e754965b27",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "cce23622045135fe365469483bad6bbe18af6cea038052db",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "cff9d34b7add9c88cbd31f194d2d84e194e3f3e974665f68",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "d0e735b5709aecfc3b98bc0e4bf071d35096c7f39c0dcce0",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "d1403a3f78ca252b7da5da67669c6d70c5634d30d891b5f2",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "d8c2e34eb8a8ae389bff0935de57bfd74dace1082c7c2cfe",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "d94f2712dfef3f6e1b82f465fa4f3e03c793c67ce58e3ccf",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "e0d4f5b971b7fafacd2c38ac34ac2eb514b590f6e89dbfe9",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "e3a49dfe9f6e41eadacfe0240ea115164a42c9e8de3ef126",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "e408de08efe124bbc147640da859edafe3a9ffd398d76134",
+      "stratum": 2
+    },
+    {
+      "task": "qmsum",
+      "_id": "e78c1d22676e96bd0120c447a29d170e08ae2be5a5132ca4",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "ec3bcae409bead06e4584f6ab877ab0d19d64f92c2ebd195",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "f28e420cf7496c7ee50b6ea61704bba189f95823fafc87eb",
+      "stratum": 3
+    },
+    {
+      "task": "qmsum",
+      "_id": "f79e91639e07c344b121d73d4bb84afc8ed22412aa24f9c1",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "f90a8241a45e632898ce2aeab861fa7741bc50e40278ba90",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "fa8c057c5f731a94c02ccb7858ad9d93b508df9b6f3b7f4d",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "fb9ca77d269a3d56b656f5a9a3c497c6374b61fd92066df3",
+      "stratum": 0
+    },
+    {
+      "task": "qmsum",
+      "_id": "fdd371de2668a6f1e7914fe9a67aef33927ecc392fdc2606",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "ff770653bb3cc4fd9b0921c77d356e3769d01ed91292299e",
+      "stratum": 1
+    },
+    {
+      "task": "qmsum",
+      "_id": "fff100fc003a59ba70830ef925a879463d106038d9309087",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0216b76e3b76c2c3823a8225d35626c2874b33a20628cc20",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0248bac03f920e83efc114d842cbb4fe9c4e0f5ce207cd10",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0293d5299823a142212ca69f1b9fd7ffe72a48181e0e4051",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "03b9c503110e4dc8f2d7690f56be9e9b2733744da1a855ff",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0481ebde0626513f15fe78eac3c77eff0159050caff91c9c",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "05e3953e2a2da3d0f47ce0eeccd7573d402976959655df8f",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "064ec3afb93dcb86bd1fc73b3ccef7deb51825dae66b3076",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0697cb04cdcd9172485f3f0398a5d0f1a9a8061972ff6197",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "06fbfb05b70f3785fce8b643e46a6b1f493921c2580332e3",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "08e95c1f144ac0dd144b0a74d05d16910ae0ff82d33ba978",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0a0f7d55ca9b8f2a511f4e7d14da4a52090e15fd5d9c0fc3",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0aac08fa140088acac5a1c759653ef9ab38eb1d6febd7ae0",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0c79084b8e57b9b9a10cd1c0cb0d00ded73770419c7fa708",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "0d636fecb69537fc669049ad8e62bf32f3c0d90a9054a8a1",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "104746415783ead3693a0b98e45ca8b7c9dc0dc4386df2b4",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "1669bcf267046f0b7b25014a091ffec46e7d9239d98ddddd",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "1762055b0ecd62f35135433bbc23e18264d8253f360d39fc",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "1882fa9504db54d4ba5ca647fe4b539def8ba7c476d2df91",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "18c5e58561f2d04fc8ca09f3302ef50ab1401802aec1f1f1",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "1aba661e70d8c4cb3564a8a855d5aa403bc1b6580abaa9a6",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "1b13049a6c5527aafb6776b2f5bbc5abc45f1f4c9b2723ea",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "1c7495a4f8c9d6968d0e474e023ce420f9102eadc172d24d",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "2067b981ea8febe9283b2f18a0f277fbac25d422c5887f25",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "22e2ba9414fc906f9c6a542e91001317823cca0f0070e633",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "2945ba86ff3cecc0a290e160f928993f202959f5ba590ff0",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "2ae2c6501fbfaa29aa4666b960e5e07d696195ef1c02edd4",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "2d7b05b8a2eb47f852f2adebd59588e697002ea9c5eeec8b",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "2d80c79ef5523478a09f2c7a34bf8f5b13139c49c5b91b0d",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "2e19bf05ce97a68ab5777b38c15e7b7d3c71d1ffea9a7263",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "304fb67e03f1f69d782ab6ed3f5beae2f84138e14538cca1",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "31be7d5ae81230c8f97a65a4360e143cd828be77c08f3863",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "34c68c247716dc8a66c95131a53623280f2ec8bb081f3fda",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "38b0fdc2e6ba905f92e2be3be48cfa03e3c67a82b1707555",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "390e1f595e91bba7e812224ba1410631b6f0caaf44ec9c79",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "3a6d8605dd073af9bf25f05b3895c469345cccd5f7a69cb4",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "3cd8fefa66ffe61edf15dd8ce125f6e4933fb96d398da6b5",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "3fae570a1b8eb01a5f0bd780b9e7ecd7a80a017517bb3c9f",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "443c1278e5d9623fee6148ef1c0cc93d266d7561f4c35d8e",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "459fca1cb8447fd66ff73802c13fb4db926b2d837a3a60e9",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "47eedaaf514f44a331a577433395aefb11778b6080952ca5",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "4deab70f9f80e8c14aa22b17fc56fa0478fb881d1d040a17",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "50ba097a00dc81ad300ae1dd895968e5029ca48bf943923d",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "56681e59e46f41b6e5ef00eba435b8d2cf7bc6ca04c6fb09",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "56b3345519a2a774635c6c8d3dc3bee72dac087aec6d3e5e",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "5ad43567f7b002883926c62eee4d7212617c9cf9feedf0e7",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "5d960e702ed32cf9a09fb253dbe62a4acbb392feb42f422e",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "5fe71bf0c2671adff4ef7a94a7ccbc1e3ac7392e1edfd213",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "61d9b2af134b51dca9dac5b2bcfb82c522215a321479821c",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "635b4a714ad2cbbc8a88a15b40a27022cd8b52d304cdf3b5",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "648afb72b2d371f4d09786048d81bc6f2f069ab9dfb77012",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "64af35989289ab66360cbab41127b291f3e251307233aa41",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "6504e504b85a05aec274d76c8598f605b0b796290dad4c99",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "66587096c82ef27646ae55fd604d18d3c52f2a6e547112a6",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "711d4c1d629dbd03cdd19bd1da62cb365576ac7efc624229",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "7268380340fd102ef218a26bd310129825840b501493a5ad",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "79417b6508802e0c861c38bf7d46fa6cb5f7c8e97cb60a17",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "7bfcd49edfe59d98bdf21dc2e1de786b4745ad49b177d360",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "7d96a61e0627ee846f905ae09d1eca8512888e57d312f863",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "7eda8a3f9d904ee97cac8e1064d8fd2121e983e0c0c8d393",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "81d373d24d2205dd3fc3608586e1ea1d7849dfc014812553",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "83ba97e7d130814446ceabacc48c3f7824036ccce3b73454",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "888d25b129e9ecb9598c89b73bae2cf56253512ce29566f9",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "93769989df82a830ce61f1c75b1f888642ce986e4b39de3b",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "93c590818e3049736d3b28dd20f886e011d6a710304e94e0",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "958d003cc8e8701afafa13a0b8b6db9f0740f3d93824ffe4",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "9b3cf05beccb404c5889b37c9c94f311cd351532699c046f",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "9d60a18d1a437c536ca05864d412d39f07c897f6e330fda2",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "9e6cda33e169201b0a99617fd44a30bf15a66402ec6e0a5a",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "9eeef548191caa01c5eefc602b3a8cb674a092352e2223bb",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "9f0ec0457277add81af714eb8611f511389e65185f8e9417",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "a0a5ee4692ffb3857c9be864d61a13a8636c1c1a68d0bbc9",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "a1d27e9c5f1579978a059e55a5059db5b1806869af872acd",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "a5fe62708138071564f88bc1ebc300cf8416846c4e689eae",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "a65260c7adba90fd64d937548b20dc3f125185d85099609b",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "aafd3311f9a9da23bf9d842df610fdd89b24b3efe9c0679e",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "ad9d8c2284a0cc93200c15ce99e1eb5b6de7cde40376c3e4",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "afbbbfa76f78afdd3ff165fcdbf9974ec1afb308b2ffa4bd",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "b05fce37a5867d06466e8fad3d4ecda0befe27760a4007fc",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "b565f4023a00cafbe6cb9aaf4404b671af7b021d23cee6e0",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "b72c6348a61f91768aa8a9c9379b1aaf2a2a5658d387f24b",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "c1a6fab641bcfe461b1a84237e73dc99bb1577f2d0c00706",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "c278905d2277be2d864087bc7d5204f2e66fcec6905a1ccd",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "c41018924d94c6fd4223d1670ec5d63143d672875d217fc0",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "c52a8fbd2e64e016938a3667a7efef3d622c1f88035f3a09",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "ca63d7aec3d1041a41b81bab01ebb414718ab58e2c429d58",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "cbd0924ad49607e4a442da941ecdda2ffdc7b353201d3267",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "d331f08ca6465eda8c157b98826e8982871935d7aed927d1",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "d38f0bfabb772fa081ae5eb5d530f9019132503c8d5c9402",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "d476e905ec97f8bf948a0b1c766874e2964af8b204c96728",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "d612efbdf9f8bea20844195c9c7e70ab471bf471c3f7f11e",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "dca6537e7a416a56bbde3e982c0bfe267e7b914ec525b580",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "dddd9b39d643c63683644423bb2075f28317fa1cff5c11f7",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "e10a0a5689545da25e7cb4c609a881bed71822c40e316169",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "e12d547c202e404e9d1960bd65a2cf4b559579c7d94316b1",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "e73e75354334e930f91a77a6ee902980c781146566c88142",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "e7dd01e90634e9fec60c4cfc5addcee943c8452734f7842e",
+      "stratum": 1
+    },
+    {
+      "task": "repobench-p",
+      "_id": "e98291e6a9aa1ca932d64dbedd052e4e921a774fc9f56a2e",
+      "stratum": 3
+    },
+    {
+      "task": "repobench-p",
+      "_id": "ea34735f9ac205293023394877d630555a04b487a2cf6036",
+      "stratum": 0
+    },
+    {
+      "task": "repobench-p",
+      "_id": "eb953ebef5cb776dbc998b0c1235bf8b97a2a48925b28ad2",
+      "stratum": 2
+    },
+    {
+      "task": "repobench-p",
+      "_id": "f896834d43d448f1b46a1b9718d474984553d490e0376ff0",
+      "stratum": 3
+    }
+  ]
+}

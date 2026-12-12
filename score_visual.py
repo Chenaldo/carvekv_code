@@ -35,6 +35,10 @@ import matplotlib
 matplotlib.use("Agg")                          # headless / file output
 import matplotlib.pyplot as plt
 
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
+plt.rcParams["font.family"] = "DejaVu Sans"
+
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -683,12 +687,7 @@ def plot_overlay(results):
 
     ax_s.set_ylim(-0.05, 1.05)
     ax_c.set_ylim(0, 1.05)
-
-    fig.suptitle(
-        "Steep curve = concentrated importance (evict aggressively)\n"
-        "Flat curve  = spread importance (evict conservatively)",
-        fontsize=9,
-    )
+    
     fig.tight_layout()
     out = os.path.join(MODEL_DIR, "score_overlay.pdf")
     fig.savefig(out, format="pdf", bbox_inches="tight")

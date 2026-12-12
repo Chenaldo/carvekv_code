@@ -1,44 +1,33 @@
 """
-final_run2.py  --  DeepSeek-Coder-V2-Lite Latent KV Eviction
-              2×2 Factorial Ablation Study
+final_run_ablation.py  --  DeepSeek-Coder-V2-Lite Latent KV Eviction
+                          Configuration Comparison Study
 =======================================================================
 
 Goal
 ----
-  Decompose the PPL / recall improvement observed in the committee eviction
-  algorithm into two orthogonal contributions:
+  Compare 6 eviction configurations spanning budget mechanisms, decision
+  layers, scoring strategies, and eviction modes:
 
-    Factor A — Scoring strategy
-      single   : only layer-16 attention scores determine token importance
-      committee: layers {4,6,8,12,16} vote; layer 16 takes the average
-                 (multi-layer consensus reduces score noise)
+    Fixed-ratio baselines (hard Top-K, keep_ratio = 0.70):
+      fixed_ratio_70 : L16 single-layer scoring
+      single_L6      : L6  single-layer scoring  (strong layer from prior sweep)
+      single_L12     : L12 single-layer scoring
 
-    Factor B — Eviction strategy
-      hard  : evicted tokens are permanently dropped (pool_ratio=0)
-      super : evicted tokens are pooled into super tokens and kept in
-              the cache (pool_ratio=4 → 1 super per 4 evicted tokens)
+    Adaptive-budget variants (committee {4,6,8,12,16}, L16 decision):
+      hard_evict_c90 : cov_floor=0.90, hard drop (no super tokens)
+      committee_c90  : cov_floor=0.90, super tokens
+      committee_c85  : cov_floor=0.85, super tokens (more aggressive budget)
 
-Experiment matrix (all eviction configs use cov_floor=0.90)
------------------------------------------------------------
-                    | single scoring  | committee scoring |
-  ------------------+-----------------+-------------------+
-  hard eviction     | single_hard     | committee_hard    |
-  super tokens      | single_super    | committee_super   |
-  ------------------+-----------------+-------------------+
-  + baseline (no eviction, oracle upper bound)
-
-How to read the ablation table printed at the end
--------------------------------------------------
-  Δ_committee  = committee_hard  − single_hard   (pure committee benefit)
-  Δ_super      = single_super    − single_hard   (pure super-token benefit)
-  Δ_interaction= committee_super − committee_hard
-                                − single_super + single_hard
-  (For PPL: negative Δ = better. For recall/score: positive Δ = better.)
+How to read the comparison table printed at the end
+---------------------------------------------------
+  Each row shows Δ vs fixed_ratio_70 (simplest fixed-budget baseline).
+  PPL: negative Δ = better.  Recall / score: positive Δ = better.
+  Configs are sorted best-first within each section.
 
 Test categories (6)
 -------------------
   1. Suffix PPL     code-search-net/python → fineweb-edu(code) → built-in Python
-  2. NIAH           Needle-in-a-Haystack at 25%%/50%%/75%% depth, 2k/4k/8k ctx
+  2. Two-part NIAH    REAL_HI×100 + REAL_LO = REAL_ANSWER; two blocks ~35% apart
   3. Code recall    6 cross-reference prompts
   4. HumanEval      syntax-pass@1  (optional)
   5. LongBench      multi-doc QA F1  (optional)
@@ -77,52 +66,49 @@ except ImportError:
 MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, MODEL_DIR)
 
-# ── Experiment configurations — 2×2 Factorial Ablation ──────────────────────
+# ── Experiment configurations ────────────────────────────────────────────────
 #
-#   Factor A: scoring strategy  — single layer 16  vs  committee {4,6,8,12,16}
-#   Factor B: eviction strategy — hard drop (pool_ratio=0)  vs  super tokens (pool_ratio=4)
-#
-#   All four eviction cells use cov_floor=0.90 so compression pressure is
-#   identical, making A/B effects directly comparable.
-#
-#   ┌─────────────────┬──────────────────┬───────────────────┐
-#   │                 │ single scoring   │ committee scoring │
-#   ├─────────────────┼──────────────────┼───────────────────┤
-#   │ hard eviction   │ single_hard      │ committee_hard    │  ← pool_ratio=0
-#   │ super tokens    │ single_super     │ committee_super   │  ← pool_ratio=4
-#   └─────────────────┴──────────────────┴───────────────────┘
-#   + baseline (eviction=False) as the oracle upper bound
-#
-#   Reading the ablation:
-#     Δ_committee  = committee_hard  - single_hard    (pure multi-layer gain)
-#     Δ_super      = single_super    - single_hard    (pure super-token gain)
-#     Δ_interaction= committee_super - committee_hard
-#                                    - single_super + single_hard
+#   Fixed-ratio baselines  (keep_ratio=0.70 — min_keep=max_keep=0.70 bypasses
+#   knee-detection and forces a constant 70% keep fraction, replicating the
+#   budget used in the original layer-sweep experiment.)
+#   ┌────────────────┬──────────────────────────────────────────────────────┐
+#   │ fixed_ratio_70 │ L16 decision, single-layer  ← naive default          │
+#   │ single_L6      │ L6  decision, single-layer  ← prior sweep sweet spot │
+#   │ single_L12     │ L12 decision, single-layer                           │
+#   └────────────────┴──────────────────────────────────────────────────────┘
+#   Adaptive-budget variants  (committee {4,6,8,12,16}, L16 decision)
+#   ┌────────────────┬──────────────────────────────────────────────────────┐
+#   │ hard_evict_c90 │ cov_floor=0.90, pool_ratio=0  (hard drop)            │
+#   │ committee_c90  │ cov_floor=0.90, pool_ratio=4  (super tokens)         │
+#   │ committee_c85  │ cov_floor=0.85, pool_ratio=4  (more aggressive)      │
+#   └────────────────┴──────────────────────────────────────────────────────┘
 CONFIGS: List[Dict[str, Any]] = [
-    # ── Oracle: no eviction ───────────────────────────────────────────────────
-    {"name": "baseline",
-     "eviction": False, "decision_layer": 16,
-     "score_layers": [16], "cov_floor": 1.00, "pool_ratio": 0},
+    # ── Fixed-ratio single-layer baselines ───────────────────────────────────
+    {"name": "fixed_ratio_70",
+     "eviction": True,  "decision_layer": 16, "score_layers": [16],
+     "cov_floor": 0.90, "min_keep": 0.70, "max_keep": 0.70, "pool_ratio": 0},
 
-    # ── Cell (single, hard): legacy single-layer hard-eviction reference ──────
-    {"name": "single_hard",
-     "eviction": True,  "decision_layer": 16,
-     "score_layers": [16], "cov_floor": 0.90, "pool_ratio": 0},
+    {"name": "single_L6",
+     "eviction": True,  "decision_layer": 6,  "score_layers": [6],
+     "cov_floor": 0.90, "min_keep": 0.70, "max_keep": 0.70, "pool_ratio": 0},
 
-    # ── Cell (single, super): isolates super-token contribution ───────────────
-    {"name": "single_super",
-     "eviction": True,  "decision_layer": 16,
-     "score_layers": [16], "cov_floor": 0.90, "pool_ratio": 4},
+    {"name": "single_L12",
+     "eviction": True,  "decision_layer": 12, "score_layers": [12],
+     "cov_floor": 0.90, "min_keep": 0.70, "max_keep": 0.70, "pool_ratio": 0},
 
-    # ── Cell (committee, hard): isolates committee-scoring contribution ────────
-    {"name": "committee_hard",
-     "eviction": True,  "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90, "pool_ratio": 0},
+    # ── Committee + adaptive budget + hard eviction ───────────────────────────
+    {"name": "hard_evict_c90",
+     "eviction": True,  "decision_layer": 16, "score_layers": [4, 6, 8, 12, 16],
+     "cov_floor": 0.90, "min_keep": 0.30, "max_keep": 0.98, "pool_ratio": 0},
 
-    # ── Cell (committee, super): full algorithm — both improvements combined ───
-    {"name": "committee_super",
-     "eviction": True,  "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90, "pool_ratio": 4},
+    # ── Full algorithm: committee + adaptive budget + super tokens ────────────
+    {"name": "committee_c90",
+     "eviction": True,  "decision_layer": 16, "score_layers": [4, 6, 8, 12, 16],
+     "cov_floor": 0.90, "min_keep": 0.30, "max_keep": 0.98, "pool_ratio": 4},
+
+    {"name": "committee_c85",
+     "eviction": True,  "decision_layer": 16, "score_layers": [4, 6, 8, 12, 16],
+     "cov_floor": 0.85, "min_keep": 0.30, "max_keep": 0.98, "pool_ratio": 4},
 ]
 
 # Eviction hyper-parameters (defaults; per-config values override via cfg key)
@@ -139,8 +125,9 @@ DTYPE            = torch.bfloat16
 _DEFAULTS = dict(
     n_ppl_seqs   = 20,
     n_niah_seeds = 3,
-    niah_lengths = [2048, 4096, 8192],
-    niah_depths  = [0.25, 0.50, 0.75],
+    niah_lengths = [2048, 4096, 8192, 16384],
+    # 9 depths × 3 seeds = 27 NIAH probes per context length
+    niah_depths  = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90],
     n_humaneval  = 20,
     n_longbench  = 10,
     sys_lengths  = [1024, 2048, 4096, 8192],
@@ -155,6 +142,10 @@ def parse_args() -> argparse.Namespace:
                    help="Reduce all subset sizes for a fast smoke test (~15 min)")
     p.add_argument("--skip-optional", action="store_true",
                    help="Skip HumanEval and LongBench (no extra packages needed)")
+    p.add_argument("--tasks",         default="all",
+                   help=("Comma-separated list of tasks to run: "
+                         "ppl,niah,code,humaneval,longbench,system  "
+                         "(default: all)"))
     p.add_argument("--niah-max",      type=int, default=8192,
                    help="Max NIAH context length (default 8192; 32768 for full test)")
     p.add_argument("--save",          default="eval_results.json",
@@ -170,6 +161,7 @@ def _scale(args: argparse.Namespace) -> dict:
             n_ppl_seqs   = 5,
             n_niah_seeds = 2,
             niah_lengths = [2048, 4096],
+            niah_depths  = [0.25, 0.50, 0.75],  # revert to 3 depths in quick mode
             n_humaneval  = 5,
             n_longbench  = 3,
             sys_lengths  = [1024, 2048, 4096],
@@ -209,8 +201,8 @@ def configure_model(model, cfg: dict) -> int:
         module.latent_eviction_window         = EVICTION_WINDOW
         # Knee-detection budget
         module.latent_eviction_coverage_floor = cfg.get("cov_floor", COVERAGE_FLOOR)
-        module.latent_eviction_min_keep       = MIN_KEEP
-        module.latent_eviction_max_keep       = MAX_KEEP
+        module.latent_eviction_min_keep       = cfg.get("min_keep", MIN_KEEP)
+        module.latent_eviction_max_keep       = cfg.get("max_keep", MAX_KEEP)
         # Multi-layer committee scoring
         module.latent_eviction_score_layers   = cfg.get("score_layers", SCORE_LAYERS)
         # Soft eviction: super tokens (pool_ratio=0 disables)
@@ -445,7 +437,7 @@ def run_ppl(model, tokenizer, args, scale: dict) -> Dict:
             if ppl is not None:
                 ppls.append(ppl)
         avg = float(np.mean(ppls)) if ppls else float("nan")
-        print(f"  {cfg['name']:12}  suffix_ppl = {avg:7.3f}  (n={len(ppls)})")
+        print(f"  {cfg['name']:16}  suffix_ppl = {avg:7.3f}  (n={len(ppls)})")
         results[cfg["name"]] = {"suffix_ppl": avg, "n": len(ppls),
                                 "pref_len": pref_len, "suf_len": suf_len}
     return results
@@ -460,6 +452,9 @@ _FILLER_UNITS = [
     "BUF_{i} = [0] * {i}  # placeholder\n",
     ("def proc_{i}(data):\n"
      "    return [v + {i} for v in data]\n"),
+    # Dense ALL-CAPS constant noise — makes needle blocks harder to spot by name
+    "ALPHA_{i} = {i} * 3 + 7\nBETA_{i} = {i} * 11 + 2\n",
+    "LIMIT_{i} = {i} + 50\nOFFSET_{i} = {i} * 2\nSTEP_{i} = {i} + 1\n",
 ]
 
 
@@ -516,29 +511,92 @@ def _greedy_gen(model, tokenizer, input_ids: torch.Tensor,
         )
 
 
-def _build_niah_prompt(tokenizer, target_len: int, needle_val: int,
-                        depth: float, device: torch.device
-                        ) -> Tuple[torch.Tensor, str]:
+_SPLIT_GAP = 0.35   # relative depth gap between block A and block B
+_N_DECOYS  = 4      # decoy entries *per block*
+
+
+def _build_multi_niah_prompt(tokenizer, target_len: int, needle_val: int,
+                             depth: float, device: torch.device,
+                             n_decoys: int = _N_DECOYS,
+                             ) -> Tuple[torch.Tensor, str]:
     """
-    Build a token sequence of ~target_len with a secret integer constant
-    buried at relative position `depth`.  Returns (ids [1,N], str(needle_val)).
+    Two-part NIAH: needle_val = REAL_HI * 100 + REAL_LO.
+
+    Block A (REAL_HI + n_decoys fake 3-digit values) at relative depth `depth`.
+    Block B (REAL_LO + n_decoys fake 2-digit values) at depth + _SPLIT_GAP.
+
+    The model must locate *both* blocks and compute
+        REAL_ANSWER = REAL_HI * 100 + REAL_LO.
+    If either block is evicted from the KV cache the answer is wrong.
+    Strict recall: output must start with the exact needle_val string.
     """
-    filler   = _get_filler_ids(tokenizer, target_len + 200)
-    pre_len  = max(1, int(target_len * depth))
-    post_len = max(1, target_len - pre_len - 40)
+    rng  = random.Random(needle_val ^ (int(depth * 1000) << 16))
+    hi   = needle_val // 100   # upper 3 digits
+    lo   = needle_val % 100    # lower 2 digits
 
-    pre_ids  = filler[:pre_len]
-    post_ids = filler[pre_len: pre_len + post_len]
+    # Decoys for block A (3-digit, distinct from hi)
+    decoy_hi: List[int] = []
+    while len(decoy_hi) < n_decoys:
+        v = rng.randint(100, 999)
+        if v != hi and v not in decoy_hi:
+            decoy_hi.append(v)
 
-    needle_str   = f"\nSECRET_CONSTANT = {needle_val}  # injected needle\n"
-    question_str = ("\n# ----------------------------------------\n"
-                    f"# Q: What is the value of SECRET_CONSTANT?\n"
-                    f"# A: SECRET_CONSTANT = ")
+    # Decoys for block B (2-digit, distinct from lo)
+    decoy_lo: List[int] = []
+    while len(decoy_lo) < n_decoys:
+        v = rng.randint(10, 99)
+        if v != lo and v not in decoy_lo:
+            decoy_lo.append(v)
 
-    needle_ids   = tokenizer(needle_str,   return_tensors="pt").input_ids[0]
-    question_ids = tokenizer(question_str, return_tensors="pt").input_ids[0]
+    hi_entries: List[Tuple[str, int]] = (
+        [("REAL_HI", hi)]
+        + [(f"FAKE_HI_{k + 1}", decoy_hi[k]) for k in range(n_decoys)]
+    )
+    lo_entries: List[Tuple[str, int]] = (
+        [("REAL_LO", lo)]
+        + [(f"FAKE_LO_{k + 1}", decoy_lo[k]) for k in range(n_decoys)]
+    )
+    rng.shuffle(hi_entries)
+    rng.shuffle(lo_entries)
 
-    ids = torch.cat([pre_ids, needle_ids, post_ids, question_ids]).unsqueeze(0)
+    block_a = (
+        "\n# ~~~ part-A: upper component (3 digits) ~~~\n"
+        + "".join(f"{name} = {val}\n" for name, val in hi_entries)
+        + "# ~~~ end part-A ~~~\n"
+    )
+    block_b = (
+        "\n# ~~~ part-B: lower component (2 digits) ~~~\n"
+        + "".join(f"{name} = {val}\n" for name, val in lo_entries)
+        + "# ~~~ end part-B ~~~\n"
+    )
+    question = (
+        "\n# ===================================================\n"
+        "# Two integer components are hidden in the code above.\n"
+        "#   REAL_HI  is the 3-digit upper component (block part-A).\n"
+        "#   REAL_LO  is the 2-digit lower component (block part-B).\n"
+        "# REAL_ANSWER = REAL_HI * 100 + REAL_LO\n"
+        "# Q: What is the exact integer value of REAL_ANSWER?\n"
+        "# A: REAL_ANSWER = "
+    )
+
+    filler   = _get_filler_ids(tokenizer, target_len + 600)
+    depth2   = min(depth + _SPLIT_GAP, 0.92)  # clamp so block_b fits before question
+
+    pre1_len = max(1, int(target_len * depth))
+    pre2_len = max(1, int(target_len * (depth2 - depth)))
+    post_len = max(1, target_len - pre1_len - pre2_len - 120)
+
+    pre1_ids = filler[:pre1_len]
+    pre2_ids = filler[pre1_len : pre1_len + pre2_len]
+    post_ids = filler[pre1_len + pre2_len : pre1_len + pre2_len + post_len]
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ba_ids = tokenizer(block_a,  return_tensors="pt").input_ids[0]
+        bb_ids = tokenizer(block_b,  return_tensors="pt").input_ids[0]
+        q_ids  = tokenizer(question, return_tensors="pt").input_ids[0]
+
+    ids = torch.cat([pre1_ids, ba_ids, pre2_ids, bb_ids, post_ids, q_ids]).unsqueeze(0)
     return ids.to(device), str(needle_val)
 
 
@@ -548,12 +606,15 @@ def _niah_one(model, tokenizer, ctx_ids: torch.Tensor,
     gen    = _greedy_gen(model, tokenizer, ctx_ids, max_new)
     answer = tokenizer.decode(gen[0, ctx_ids.shape[1]:],
                                skip_special_tokens=True).strip()
-    return expected in answer
+    # Strict matching: output must begin with the exact target integer.
+    # `in` is too lenient — a decoy value appearing elsewhere would pass.
+    return answer.startswith(expected)
 
 
 def run_niah(model, tokenizer, args, scale: dict) -> Dict:
     print("\n" + "─" * 68)
-    print("  [2/6] NIAH  (needle in Python code haystack)")
+    print("  [2/6] Two-part NIAH  "
+          "(REAL_HI×100 + REAL_LO = REAL_ANSWER; strict match)")
     print("─" * 68)
 
     device  = _device(model)
@@ -570,7 +631,7 @@ def run_niah(model, tokenizer, args, scale: dict) -> Dict:
             for depth in depths:
                 for nv in needles:
                     try:
-                        ctx, exp = _build_niah_prompt(
+                        ctx, exp = _build_multi_niah_prompt(
                             tokenizer, ctx_len, nv, depth, device)
                         hit       = _niah_one(model, tokenizer, ctx, exp)
                         correct  += int(hit)
@@ -580,7 +641,7 @@ def run_niah(model, tokenizer, args, scale: dict) -> Dict:
             recall = correct / max(total, 1)
             cfg_res[str(ctx_len)] = {"recall": recall, "correct": correct,
                                       "total": total}
-            print(f"  {cfg['name']:12}  ctx={ctx_len:5d}  "
+            print(f"  {cfg['name']:16}  ctx={ctx_len:5d}  "
                   f"recall={recall:.0%}  ({correct}/{total})")
         results[cfg["name"]] = cfg_res
     return results
@@ -727,7 +788,7 @@ def run_code_recall(model, tokenizer, args, scale: dict) -> Dict:
 
         n     = len(_CODE_RECALL_TESTS)
         score = correct / n
-        print(f"  {cfg['name']:12}  {correct}/{n} = {score:.0%}")
+        print(f"  {cfg['name']:16}  {correct}/{n} = {score:.0%}")
         for d in details:
             mark = "OK" if d["hit"] else "XX"
             print(f"    [{mark}] {d['desc']:<30}  (expect '{d['expected']}')")
@@ -944,11 +1005,11 @@ def run_system(model, tokenizer, args, scale: dict) -> Dict:
     print("\n" + "─" * 68)
     print("  [6/6] System metrics  (VRAM / TTFT / cache compression)")
     print("─" * 68)
-    print(f"  {'Config':12}  {'ctx':>6}  {'compress':>8}  "
+    print(f"  {'Config':16}  {'ctx':>6}  {'compress':>8}  "
           f"{'prefill':>10}  {'ttft':>8}  {'vram':>7}")
-    print(f"  {'':12}  {'':>6}  {'':>8}  "
+    print(f"  {'':16}  {'':>6}  {'':>8}  "
           f"{'(ms)':>10}  {'(ms)':>8}  {'(GB)':>7}")
-    print("  " + "─" * 56)
+    print("  " + "─" * 60)
 
     results: Dict[str, Any] = {}
     for cfg in CONFIGS:
@@ -960,14 +1021,14 @@ def run_system(model, tokenizer, args, scale: dict) -> Dict:
                 if m:
                     cfg_res[str(n)] = m
                     print(
-                        f"  {cfg['name']:12}  {n:6d}  "
+                        f"  {cfg['name']:16}  {n:6d}  "
                         f"{m['compress_ratio']:>8.1%}  "
                         f"{m['prefill_ms']:>10.0f}  "
                         f"{m['ttft_ms']:>8.1f}  "
                         f"{m['peak_vram_gb']:>7.2f}"
                     )
             except Exception as e:
-                print(f"  {cfg['name']:12}  {n:6d}  ERROR: {e}")
+                print(f"  {cfg['name']:16}  {n:6d}  ERROR: {e}")
         results[cfg["name"]] = cfg_res
 
     return results
@@ -982,7 +1043,7 @@ def _fmt(v, spec=".3f") -> str:
 
 def print_summary(all_results: Dict) -> None:
     names  = [c["name"] for c in CONFIGS]
-    W      = 18          # widened to fit longest name "committee_super" (15)
+    W      = 18          # fits longest name "hard_evict_c90" (14) + padding
     total  = 30 + W * len(names)
 
     def row(label, vals):
@@ -1042,33 +1103,17 @@ def print_summary(all_results: Dict) -> None:
     print("=" * total)
 
 
-# ── Ablation decomposition table ─────────────────────────────────────────────
-def print_ablation_analysis(all_results: Dict) -> None:
+# ── Comparison table ─────────────────────────────────────────────────────────
+def print_comparison_analysis(all_results: Dict) -> None:
     """
-    Decompose the observed quality change into:
-      Δ_committee  (effect of multi-layer scoring, holding eviction strategy fixed)
-      Δ_super      (effect of super tokens,        holding scoring strategy fixed)
-      Δ_interaction(synergy / anti-synergy between the two factors)
-
-    The reference cell is single_hard (single-layer + hard drop).
-    For PPL: negative Δ means improvement (lower is better).
-    For recall / score: positive Δ means improvement (higher is better).
+    Rank all configs against fixed_ratio_70 (simplest fixed-budget baseline).
+    Each metric section is sorted best-first.
+    PPL: Δ < 0 = better.  Recall / score: Δ > 0 = better.
     """
-    _N = {c["name"]: c for c in CONFIGS}
-    # Only meaningful if all four ablation cells are present
-    required = {"single_hard", "single_super", "committee_hard", "committee_super"}
-    if not required.issubset({c["name"] for c in CONFIGS}):
-        return
+    names  = [c["name"] for c in CONFIGS]
+    ref    = "fixed_ratio_70"
+    W      = 16
 
-    print("\n\n" + "=" * 72)
-    print(f"  {'ABLATION DECOMPOSITION':^68}")
-    print("=" * 72)
-    print(f"  Reference cell : single_hard  (single-layer scoring + hard eviction)")
-    print(f"  Sign convention: PPL → negative Δ = better  |  "
-          f"recall/score → positive Δ = better")
-    print("-" * 72)
-
-    # Helper: extract scalar metrics from all_results
     def _get(section: str, cfg_name: str, key: str,
              sub_key: Optional[str] = None) -> Optional[float]:
         sec = all_results.get(section, {})
@@ -1078,107 +1123,68 @@ def print_ablation_analysis(all_results: Dict) -> None:
             return v.get(sub_key)
         return v.get(key)
 
+    print("\n\n" + "=" * 68)
+    print(f"  {'COMPARISON TABLE  (vs fixed_ratio_70)':^64}")
+    print("=" * 68)
+    print(f"  Reference  : {ref}  (simplest fixed-budget baseline)")
+    print(f"  Convention : PPL → Δ < 0 = better  |  recall/score → Δ > 0 = better")
+    print("-" * 68)
+
     # ── 1. Suffix PPL ─────────────────────────────────────────────────────────
     if "ppl" in all_results:
-        print("\n  [Suffix PPL — lower is better; Δ < 0 means improvement]")
-        print(f"  {'Config':<20}  {'PPL':>7}  {'Δ vs single_hard':>17}")
-        ref = _get("ppl", "single_hard", "suffix_ppl")
-        for name in ["baseline", "single_hard", "single_super",
-                     "committee_hard", "committee_super"]:
-            v = _get("ppl", name, "suffix_ppl")
-            if v is None:
-                continue
-            delta_str = "  (reference)" if name == "single_hard" else \
-                        f"  {v - ref:+.3f}" if ref is not None else "  N/A"
-            print(f"  {name:<20}  {v:>7.3f}{delta_str}")
+        ref_v = _get("ppl", ref, "suffix_ppl")
+        print("\n  [Suffix PPL — lower is better]")
+        print(f"  {'Config':<{W}}  {'PPL':>7}  {'Δ vs ref':>12}")
+        entries = []
+        for n in names:
+            v = _get("ppl", n, "suffix_ppl")
+            if v is not None and not math.isnan(v):
+                entries.append((v, n))
+        for v, n in sorted(entries):
+            if n == ref or ref_v is None:
+                d = "  (reference)" if n == ref else "  N/A"
+            else:
+                d = f"  {v - ref_v:+.3f}"
+            print(f"  {n:<{W}}  {v:>7.3f}{d}")
 
-        if ref is not None:
-            sh  = ref
-            ss  = _get("ppl", "single_super",    "suffix_ppl") or sh
-            ch  = _get("ppl", "committee_hard",   "suffix_ppl") or sh
-            cs  = _get("ppl", "committee_super",  "suffix_ppl") or sh
-            d_committee   = ch - sh
-            d_super       = ss - sh
-            d_interaction = cs - ch - ss + sh
-            d_total       = cs - sh
-            print(f"\n  Δ_committee   = {d_committee:+.3f}  "
-                  f"({'↓ better' if d_committee < 0 else '↑ worse'})")
-            print(f"  Δ_super_token = {d_super:+.3f}  "
-                  f"({'↓ better' if d_super < 0 else '↑ worse'})")
-            print(f"  Δ_interaction = {d_interaction:+.3f}  "
-                  f"({'synergy ↓' if d_interaction < 0 else 'anti-synergy ↑'})")
-            print(f"  Δ_total       = {d_total:+.3f}  "
-                  f"(single_hard → committee_super)")
-            total_abs = abs(d_committee) + abs(d_super) + abs(d_interaction)
-            if total_abs > 1e-6:
-                print(f"  Contribution breakdown (|Δ| share):")
-                print(f"    committee   {abs(d_committee)/total_abs:>6.1%}")
-                print(f"    super_token {abs(d_super)/total_abs:>6.1%}")
-                print(f"    interaction {abs(d_interaction)/total_abs:>6.1%}")
-
-    # ── 2. NIAH recall (average across all tested context lengths) ────────────
+    # ── 2. NIAH avg recall ────────────────────────────────────────────────────
     if "niah" in all_results:
-        print("\n  [NIAH recall — higher is better; Δ > 0 means improvement]")
-        ref_vals = {}
         cfg_avgs: Dict[str, float] = {}
-        for name in ["single_hard", "single_super",
-                     "committee_hard", "committee_super", "baseline"]:
-            ctxd = all_results["niah"].get(name, {})
-            recalls = [v.get("recall") for v in ctxd.values()
-                       if v.get("recall") is not None]
+        for n in names:
+            ctxd    = all_results["niah"].get(n, {})
+            recalls = [x.get("recall") for x in ctxd.values()
+                       if x.get("recall") is not None]
             if recalls:
-                cfg_avgs[name] = float(np.mean(recalls))
-        ref = cfg_avgs.get("single_hard")
-        print(f"  {'Config':<20}  {'Avg recall':>10}  {'Δ vs single_hard':>17}")
-        for name in ["baseline", "single_hard", "single_super",
-                     "committee_hard", "committee_super"]:
-            v = cfg_avgs.get(name)
-            if v is None:
-                continue
-            delta_str = "  (reference)" if name == "single_hard" else \
-                        f"  {v - ref:+.3%}" if ref is not None else "  N/A"
-            print(f"  {name:<20}  {v:>10.1%}{delta_str}")
-
-        if ref is not None:
-            sh = ref
-            ss = cfg_avgs.get("single_super",   sh)
-            ch = cfg_avgs.get("committee_hard",  sh)
-            cs = cfg_avgs.get("committee_super", sh)
-            d_committee   = cs - ch   # using committee_super - committee_hard
-            d_super       = ss - sh
-            d_committee_main = ch - sh
-            d_interaction = cs - ch - ss + sh
-            print(f"\n  Δ_committee   = {d_committee_main:+.3%}")
-            print(f"  Δ_super_token = {d_super:+.3%}")
-            print(f"  Δ_interaction = {d_interaction:+.3%}")
+                cfg_avgs[n] = float(np.mean(recalls))
+        ref_v = cfg_avgs.get(ref)
+        print("\n  [NIAH avg recall (multi-needle, strict) — higher is better]")
+        print(f"  {'Config':<{W}}  {'Recall':>7}  {'Δ vs ref':>12}")
+        entries = [(v, n) for n, v in cfg_avgs.items() if n in set(names)]
+        for v, n in sorted(entries, key=lambda x: -x[0]):
+            if n == ref or ref_v is None:
+                d = "  (reference)" if n == ref else "  N/A"
+            else:
+                d = f"  {v - ref_v:+.1%}"
+            print(f"  {n:<{W}}  {v:>7.1%}{d}")
 
     # ── 3. Code cross-reference recall ────────────────────────────────────────
     if "code_recall" in all_results:
-        print("\n  [Code recall — higher is better; Δ > 0 means improvement]")
-        ref = _get("code_recall", "single_hard", "score")
-        print(f"  {'Config':<20}  {'Score':>7}  {'Δ vs single_hard':>17}")
-        for name in ["baseline", "single_hard", "single_super",
-                     "committee_hard", "committee_super"]:
-            v = _get("code_recall", name, "score")
-            if v is None:
-                continue
-            delta_str = "  (reference)" if name == "single_hard" else \
-                        f"  {v - ref:+.3f}" if ref is not None else "  N/A"
-            print(f"  {name:<20}  {v:>7.3f}{delta_str}")
+        ref_v = _get("code_recall", ref, "score")
+        print("\n  [Code x-ref recall — higher is better]")
+        print(f"  {'Config':<{W}}  {'Score':>7}  {'Δ vs ref':>12}")
+        entries = []
+        for n in names:
+            v = _get("code_recall", n, "score")
+            if v is not None:
+                entries.append((v, n))
+        for v, n in sorted(entries, key=lambda x: -x[0]):
+            if n == ref or ref_v is None:
+                d = "  (reference)" if n == ref else "  N/A"
+            else:
+                d = f"  {v - ref_v:+.3f}"
+            print(f"  {n:<{W}}  {v:>7.3f}{d}")
 
-        if ref is not None:
-            sh = ref
-            ss = _get("code_recall", "single_super",   "score") or sh
-            ch = _get("code_recall", "committee_hard",  "score") or sh
-            cs = _get("code_recall", "committee_super", "score") or sh
-            d_committee   = ch - sh
-            d_super       = ss - sh
-            d_interaction = cs - ch - ss + sh
-            print(f"\n  Δ_committee   = {d_committee:+.3f}")
-            print(f"  Δ_super_token = {d_super:+.3f}")
-            print(f"  Δ_interaction = {d_interaction:+.3f}")
-
-    print("\n" + "=" * 72)
+    print("\n" + "=" * 68)
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
@@ -1210,22 +1216,32 @@ def main() -> None:
 
     all_results: Dict[str, Any] = {}
 
-    all_results["ppl"]         = run_ppl(model, tok, args, sc)
-    all_results["niah"]        = run_niah(model, tok, args, sc)
-    all_results["code_recall"] = run_code_recall(model, tok, args, sc)
+    tasks = {t.strip().lower() for t in args.tasks.split(",")} if args.tasks != "all" else None
+    def _want(name: str) -> bool:
+        return tasks is None or name in tasks
+
+    if _want("ppl"):
+        all_results["ppl"]         = run_ppl(model, tok, args, sc)
+    if _want("niah"):
+        all_results["niah"]        = run_niah(model, tok, args, sc)
+    if _want("code"):
+        all_results["code_recall"] = run_code_recall(model, tok, args, sc)
 
     if not args.skip_optional:
-        he = run_humaneval(model, tok, args, sc)
-        if he:
-            all_results["humaneval"] = he
-        lb = run_longbench(model, tok, args, sc)
-        if lb:
-            all_results["longbench"] = lb
+        if _want("humaneval"):
+            he = run_humaneval(model, tok, args, sc)
+            if he:
+                all_results["humaneval"] = he
+        if _want("longbench"):
+            lb = run_longbench(model, tok, args, sc)
+            if lb:
+                all_results["longbench"] = lb
 
-    all_results["system"] = run_system(model, tok, args, sc)
+    if _want("system"):
+        all_results["system"] = run_system(model, tok, args, sc)
 
     print_summary(all_results)
-    print_ablation_analysis(all_results)
+    print_comparison_analysis(all_results)
 
     with open(args.save, "w", encoding="utf-8") as f:
         json.dump(all_results, f, indent=2, ensure_ascii=False)

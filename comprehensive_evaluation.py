@@ -71,32 +71,23 @@ sys.path.insert(0, MODEL_DIR)
 #
 # Ablation design:
 #   baseline          — no eviction, measures raw model quality
-#   committee_c90     — full algorithm, cov_floor=0.55 → adaptive ≤70% total compression
-#                       (name kept for comparability; cov_floor was 0.90 before)
-#   committee_c85     — more aggressive, cov_floor=0.45 → adaptive ≤70%, typically 55-65%
+#   committee_c90     — full new algorithm, coverage_floor=0.90
+#   committee_c85     — more aggressive, coverage_floor=0.85 (more VRAM savings)
 #   committee_hard_c90 — committee scoring only, NO soft eviction (pool_ratio=0)
 #                       isolates the benefit of super tokens
-#
-# cov_floor tuning rationale (pool_ratio=4):
-#   total_compress ≈ mid_keep + (1-mid_keep)/4 = 0.75×mid_keep + 0.25
-#   Hard cap: MAX_KEEP=0.60 → max total = 0.60 + 0.10 = 0.70 (70%)
-#   For adaptivity, cov_floor must be ≤ MAX_KEEP so knee detection dominates
-#   and cov_k < 0.60×n_mid for at least some content distributions:
-#     cov_floor=0.55 → uniform corpus: cov_k≈0.55→total≈66%; concentrated→less
-#     cov_floor=0.45 → uniform corpus: cov_k≈0.45→total≈59%; concentrated→less
 CONFIGS: List[Dict[str, Any]] = [
     {"name": "baseline",
      "eviction": False,  "decision_layer": 16,
      "score_layers": [16], "cov_floor": 1.00, "pool_ratio": 0},
     {"name": "committee_c90",
      "eviction": True,   "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.55, "pool_ratio": 4},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90, "pool_ratio": 4},
     {"name": "committee_c85",
      "eviction": True,   "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.45, "pool_ratio": 4},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.85, "pool_ratio": 4},
     {"name": "committee_hard_c90",
      "eviction": True,   "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.55, "pool_ratio": 0},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90, "pool_ratio": 0},
 ]
 
 # ── Ablation configurations ───────────────────────────────────────────────────
@@ -119,39 +110,31 @@ ABLATION_CONFIGS: List[Dict[str, Any]] = [
      "score_layers": [16], "cov_floor": 1.00, "pool_ratio": 0},
     {"name": "committee_c90",           # full system (reference)
      "eviction": True,   "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.55, "pool_ratio": 4},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90, "pool_ratio": 4},
     # Ablation A: isolate soft eviction (super tokens)
     {"name": "hard_evict_c90",          # same as committee_hard_c90
      "eviction": True,   "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.55, "pool_ratio": 0},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90, "pool_ratio": 0},
     # Ablation B: isolate adaptive budget (knee detection)
-    # min_keep == max_keep == 0.60 → mid-token keep fixed at 60%, bypasses knee
-    # total ≈ 0.60 + 0.40/4 = 70%  (compare vs committee_c90 to show knee value)
+    # min_keep == max_keep == 0.70  →  clamps to exactly 70%, bypasses knee
     {"name": "fixed_ratio_70",
      "eviction": True,   "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.55,
-     "min_keep": 0.60,   "max_keep": 0.60,   "pool_ratio": 4},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90,
+     "min_keep": 0.70,   "max_keep": 0.70,   "pool_ratio": 4},
     # Ablation C-1: isolate committee (single layer L6, same coverage floor)
     {"name": "single_L6",
      "eviction": True,   "decision_layer": 6,
-     "score_layers": [6],                "cov_floor": 0.55, "pool_ratio": 4},
+     "score_layers": [6],                "cov_floor": 0.7, "pool_ratio": 4},
     # Ablation C-2: isolate committee (single layer L12)
     {"name": "single_L12",
      "eviction": True,   "decision_layer": 12,
-     "score_layers": [12],               "cov_floor": 0.55, "pool_ratio": 4},
+     "score_layers": [12],               "cov_floor": 0.7, "pool_ratio": 4},
 ]
 
 # Eviction hyper-parameters (defaults; per-config values override via cfg key)
-# cov_floor must be ≤ MAX_KEEP so that the knee/cov budget is not always
-# overridden by the hard cap, keeping the algorithm adaptive.
-# Uniform corpus: cov_k ≈ cov_floor × n_mid; concentrated: less.
-COVERAGE_FLOOR   = 0.55
+COVERAGE_FLOOR   = 0.90
 MIN_KEEP         = 0.30
-# MAX_KEEP: hard upper bound on mid-token keep fraction.
-# Total compression ≈ MAX_KEEP + (1-MAX_KEEP)/pool_ratio
-#   = 0.60 + 0.40/4 = 0.70  →  max 70% cache retention.
-# Adaptive budget varies below this cap based on importance distribution.
-MAX_KEEP         = 0.60
+MAX_KEEP         = 0.98
 EVICTION_WINDOW  = 4
 SCORE_LAYERS     = [4, 6, 8, 12, 16]   # committee layers
 POOL_RATIO       = 4                    # n_evicted // pool_ratio = n_super
@@ -161,8 +144,8 @@ DTYPE            = torch.bfloat16
 # Default experiment scale (overridden by --quick via args)
 _DEFAULTS = dict(
     n_ppl_seqs   = 20,
-    n_niah_seeds = 3,
-    niah_lengths = [2048, 4096, 6144, 8192, 12288, 16384, 32768, 65536],
+    n_niah_seeds = 5,
+    niah_lengths = [2048, 4096, 6144],
     niah_depths  = [0.25, 0.50, 0.75],
     n_humaneval  = 20,
     n_longbench  = 10,
@@ -172,7 +155,7 @@ _DEFAULTS = dict(
 # ── Baseline comparison configurations ───────────────────────────────────────
 # Head-to-head comparison of our method vs StreamingLLM and H2O at equivalent
 # ~50% cache retention.  committee_c90/c85 use the full algorithm (eviction
-# handled inside modeling_deepseek_test.py).  streaming_llm / h2o run with
+# handled inside modeling_deepseek.py).  streaming_llm / h2o run with
 # eviction=False and apply post-hoc cache truncation after prefill via a
 # cache_fn callback — no changes to the model forward pass required.
 COMPARISON_CONFIGS: List[Dict[str, Any]] = [
@@ -181,10 +164,10 @@ COMPARISON_CONFIGS: List[Dict[str, Any]] = [
      "score_layers": [16], "cov_floor": 1.00, "pool_ratio": 0},
     {"name": "committee_c90",
      "eviction": True,  "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.55, "pool_ratio": 4},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.90, "pool_ratio": 4},
     {"name": "committee_c85",
      "eviction": True,  "decision_layer": 16,
-     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.45, "pool_ratio": 4},
+     "score_layers": [4, 6, 8, 12, 16], "cov_floor": 0.85, "pool_ratio": 4},
     # StreamingLLM: keep first n_sink attention-sink tokens + recent sliding window.
     # keep_ratio=0.50 — real in-model prefill eviction, not post-hoc truncation.
     {"name": "streaming_llm",
@@ -321,7 +304,7 @@ def load_model() -> Tuple[Any, Any]:
     tok = AutoTokenizer.from_pretrained(MODEL_DIR, trust_remote_code=True)
     print("[ Loading model (device_map=auto, bfloat16) ... ]")
     # NOTE: 4-bit quantization is INCOMPATIBLE with the latent eviction logic
-    # because modeling_deepseek_test.py calls .view() on kv_b_proj.weight, which
+    # because modeling_deepseek.py calls .view() on kv_b_proj.weight, which
     # requires a dense tensor.  Packed NF4/INT8 weights fail with shape errors.
     # Instead we load in bfloat16 with device_map="auto" — the MoE architecture
     # only activates ~2.4B params per token, so GPU memory is manageable.
@@ -593,8 +576,15 @@ def run_ppl(model, tokenizer, args, scale: dict) -> Dict:
         tokenizer, max_tokens=(pref_len + suf_len) * n_seqs + suf_len)
     total    = corpus.shape[0]
 
+    _PPL_EXTRA  = {"fixed_ratio_70", "single_L6", "single_L12"}
+    _ppl_existing = {c["name"] for c in CONFIGS}
+    _ppl_cfgs = CONFIGS + [
+        c for c in ABLATION_CONFIGS
+        if c["name"] in _PPL_EXTRA and c["name"] not in _ppl_existing
+    ]
+
     results: Dict[str, Any] = {}
-    for cfg in CONFIGS:
+    for cfg in _ppl_cfgs:
         configure_model(model, cfg)
         cache_fn = _get_cache_fn(cfg)
         ppls = []
@@ -617,13 +607,14 @@ def run_ppl(model, tokenizer, args, scale: dict) -> Dict:
 
 # ── Experiment 2: NIAH ────────────────────────────────────────────────────────
 # Filler code units for the haystack
+# NOTE: only function/class definitions — no bare constant assignments
+# (CONST_i = ..., BUF_i = ...) that could visually compete with the needle.
 _FILLER_UNITS = [
     "def fn_{i}(x): return x * {i} + {i} ** 2\n",
-    "CONST_{i} = {i} * 17 + 3  # auto-gen constant\n",
     "class C_{i}:\n    val = {i}\n    def get(self): return self.val\n",
-    "BUF_{i} = [0] * {i}  # placeholder\n",
-    ("def proc_{i}(data):\n"
-     "    return [v + {i} for v in data]\n"),
+    "def merge_{i}(a, b): return sorted(a + b)[:{i}]\n",
+    "def proc_{i}(data):\n    return [v + {i} for v in data]\n",
+    "def check_{i}(x): return x % {i} == 0 if {i} else False\n",
 ]
 
 
@@ -649,6 +640,39 @@ def _get_filler_ids(tokenizer, max_tokens: int) -> torch.Tensor:
                 truncation=True, max_length=max_tokens + 200,
             ).input_ids[0]
     return _FILLER_TOKENIZED[:max_tokens]
+
+
+# NIAH-specific attention-trapping filler: every line uses the same
+# "# KEY FACT — VAR = value" format as the needle and decoys.
+# This forces the eviction algorithm to compete on attention importance
+# rather than skipping filler lines by format, maximising discrimination.
+_NIAH_FILLER_TOKENIZED: Optional[torch.Tensor] = None
+
+
+def _get_niah_filler_ids(tokenizer, max_tokens: int) -> torch.Tensor:
+    """Return a token tensor of `max_tokens` composed entirely of
+    '# KEY FACT — PREFIX_i = {random_int}' lines — identical in format
+    to both the needle and the decoy strings."""
+    global _NIAH_FILLER_TOKENIZED
+    if (_NIAH_FILLER_TOKENIZED is None
+            or _NIAH_FILLER_TOKENIZED.shape[0] < max_tokens):
+        _rng = random.Random(1337)
+        _prefixes = ["PARAM", "CONFIG", "SETTING", "VALUE",
+                     "RESULT", "OUTPUT", "DATA", "INFO",
+                     "ITEM", "ENTRY"]
+        lines = []
+        for i in range(max_tokens + 500):   # ~3–4 tokens per line
+            pfx = _prefixes[i % len(_prefixes)]
+            val = _rng.randint(10000, 99999)
+            lines.append(f"# KEY FACT — {pfx}_{i} = {val}\n")
+        text = "".join(lines)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            _NIAH_FILLER_TOKENIZED = tokenizer(
+                text, return_tensors="pt",
+                truncation=True, max_length=max_tokens + 500,
+            ).input_ids[0]
+    return _NIAH_FILLER_TOKENIZED[:max_tokens]
 
 
 def _greedy_gen(model, tokenizer, input_ids: torch.Tensor,
@@ -680,54 +704,185 @@ def _greedy_gen(model, tokenizer, input_ids: torch.Tensor,
         )
 
 
+# Number of decoy constants surrounding the target (paper: 5)
+# Decoy names are semantically unrelated to "REAL_ANSWER" so baseline with
+# full KV cache can always identify the needle unambiguously.
+# Discrimination comes purely from whether the needle token is evicted.
+_NIAH_N_DECOYS = 5
+_NIAH_DECOY_NAME_POOL = [
+    "CONFIG_X", "CONFIG_Y", "CONFIG_Z",
+    "PARAM_A",  "PARAM_B",  "PARAM_C",
+    "VALUE_P",  "VALUE_Q",  "VALUE_R",
+    "ITEM_J",   "ITEM_K",
+]
+# 5 far-only depths: deliberately offset from niah_depths [0.25, 0.50, 0.75]
+# so no decoy ever lands at the same filler position as the needle.
+# Minimum distance from any needle depth: 0.12
+_NIAH_FAR_DECOY_DEPTHS = [0.05, 0.37, 0.62, 0.87, 0.96]
+
+
 def _build_niah_prompt(tokenizer, target_len: int, needle_val: int,
-                        depth: float, device: torch.device
+                        depth: float, device: torch.device, *,
+                        n_decoys: int = _NIAH_N_DECOYS,
+                        hard_filler: bool = False,
+                        confusable_decoys: bool = False,
                         ) -> Tuple[torch.Tensor, str]:
     """
-    Build a token sequence of ~target_len with a secret integer constant
-    buried at relative position `depth`.
-    Returns (ids [1,N], str(needle_val)).
+    Multi-needle NIAH (Hsieh et al. 2024; Yen et al. 2024).
+
+    One target constant (REAL_ANSWER = needle_val) is inserted at relative
+    position `depth` inside a Python-code haystack. Decoy constants are spread
+    throughout the same context. The calibrated paper protocol uses neutral
+    code filler and confusable REAL_ANSWER_BACKUP names.
+
+    Returns (ids [1, N], str(needle_val)).
     """
-    needle_str = f"\nSECRET_CONSTANT = {needle_val}\n"
+    if not 0.0 < depth < 1.0:
+        raise ValueError("depth must be strictly between 0 and 1")
+    if not 10000 <= int(needle_val) <= 99999:
+        raise ValueError("needle_val must be a five-digit integer")
+    if n_decoys < 0:
+        raise ValueError("n_decoys must be non-negative")
+    if (not confusable_decoys
+            and n_decoys > len(_NIAH_DECOY_NAME_POOL)):
+        raise ValueError("too many decoys for the default name pool")
+    rng = random.Random(needle_val ^ int(depth * 100000))
+
+    # ── Generate N_DECOYS distinct distractor values ──────────────────────
+    decoy_vals: List[int] = []
+    while len(decoy_vals) < n_decoys:
+        v = rng.randint(10000, 99999)
+        if v != needle_val and v not in decoy_vals:
+            decoy_vals.append(v)
+
+    # ── Pick confusable decoy names from the pool ─────────────────────────
+    if confusable_decoys:
+        decoy_names = [f"REAL_ANSWER_BACKUP_{i}" for i in range(n_decoys)]
+        rng.shuffle(decoy_names)
+    else:
+        decoy_names = rng.sample(_NIAH_DECOY_NAME_POOL, n_decoys)
+
+    # ── Tokenise all pieces ───────────────────────────────────────────────
+    # Needle: plain Python assignment with a # marker comment so it is
+    # visually distinct from surrounding code but not from decoys.
+    if confusable_decoys:
+        target_str = f"\n# RETRIEVAL RECORD\nREAL_ANSWER = {needle_val}\n"
+        decoy_strs = [
+            f"\n# RETRIEVAL RECORD\n{name} = {v}\n"
+            for name, v in zip(decoy_names, decoy_vals)
+        ]
+    else:
+        target_str = f"\nREAL_ANSWER = {needle_val}\n"
+        decoy_strs = [
+            f"\n{name} = {v}\n"
+            for name, v in zip(decoy_names, decoy_vals)
+        ]
     question_str = (
-        "\n\nQuestion: What is the value of SECRET_CONSTANT?\n"
-        "Answer: "
+        "\n\nQuestion: What five-digit value is assigned to REAL_ANSWER "
+        "(not any REAL_ANSWER_BACKUP variable)? Output only the five digits."
+        "\nAnswer:"
     )
 
-    needle_ids = tokenizer(needle_str, return_tensors="pt").input_ids[0]
-    question_ids = tokenizer(question_str, return_tensors="pt").input_ids[0]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        target_ids   = tokenizer(target_str,   return_tensors="pt").input_ids[0]
+        decoy_ids    = [tokenizer(d, return_tensors="pt").input_ids[0]
+                        for d in decoy_strs]
+        question_ids = tokenizer(question_str, return_tensors="pt").input_ids[0]
 
-    # Keep final token count near target_len to avoid accidental overflow effects.
-    # Reserve space for needle + question, and fill remaining budget with code filler.
-    reserved = needle_ids.shape[0] + question_ids.shape[0]
-    filler_budget = max(8, target_len - reserved)
-    filler = _get_filler_ids(tokenizer, filler_budget + 64)
+    reserved = (target_ids.shape[0]
+                + sum(d.shape[0] for d in decoy_ids)
+                + question_ids.shape[0])
+    if target_len < reserved + 32:
+        raise ValueError("target_len is too short for the NIAH prompt")
+    filler_budget = target_len - reserved
+    filler_source = _get_niah_filler_ids if hard_filler else _get_filler_ids
+    filler = filler_source(tokenizer, filler_budget + 128)[:filler_budget]
+    if filler.shape[0] != filler_budget:
+        raise RuntimeError("NIAH filler tokenizer returned too few tokens")
 
-    pre_len = max(1, int(filler_budget * depth))
-    pre_len = min(pre_len, filler_budget - 1)
-    post_len = max(1, filler_budget - pre_len)
+    # ── Assign insertion positions ────────────────────────────────────────
+    # All 5 decoys placed at fixed far depths (shuffled per seed for variety).
+    # Near-target clustering is intentionally avoided: it caused local
+    # ambiguity that hurt baseline accuracy regardless of eviction.
+    if confusable_decoys:
+        decoy_depths = [
+            min(0.98, max(0.02, (i + 1) / (n_decoys + 1) + rng.uniform(-0.02, 0.02)))
+            for i in range(n_decoys)
+        ]
+        rng.shuffle(decoy_depths)
+    else:
+        far_depths = list(_NIAH_FAR_DECOY_DEPTHS)
+        rng.shuffle(far_depths)
+        decoy_depths = far_depths[:n_decoys]
 
-    pre_ids = filler[:pre_len]
-    post_ids = filler[pre_len: pre_len + post_len]
-    ids = torch.cat([pre_ids, needle_ids, post_ids, question_ids]).unsqueeze(0)
+    # (filler_token_offset, ids_to_insert)
+    insertions: List[Tuple[int, torch.Tensor]] = [
+        (max(1, min(int(depth * filler_budget), filler_budget - 1)), target_ids)
+    ]
+    for d, dids in zip(decoy_depths, decoy_ids):
+        insertions.append(
+            (max(0, min(int(d * filler_budget), filler_budget - 1)), dids)
+        )
+    # Sort by position so we can splice left-to-right
+    insertions.sort(key=lambda x: x[0])
+
+    # ── Splice insertions into filler ─────────────────────────────────────
+    pieces: List[torch.Tensor] = []
+    prev = 0
+    for pos, ins_ids in insertions:
+        pos = max(prev, pos)
+        if pos > prev:
+            pieces.append(filler[prev:pos])
+        pieces.append(ins_ids)
+        prev = pos
+    if prev < filler_budget:
+        pieces.append(filler[prev:])
+    pieces.append(question_ids)
+
+    ids = torch.cat(pieces).unsqueeze(0)
+    if ids.shape[1] != target_len:
+        raise RuntimeError(
+            f"NIAH prompt length mismatch: expected {target_len}, got {ids.shape[1]}"
+        )
     return ids.to(device), str(needle_val)
+
+
+def _extract_niah_prediction(answer: str, expected: str) -> Dict[str, Any]:
+    """Extract the first digit run and retain the raw generation for audit."""
+    expected_digits = re.sub(r"[^0-9]", "", expected)
+    match = re.search(r"\d+", answer)
+    predicted_digits = match.group(0) if match else ""
+    return {
+        "generated_answer": answer,
+        "predicted_digits": predicted_digits,
+        "hit": predicted_digits == expected_digits,
+    }
+
+
+@torch.no_grad()
+def _niah_generate_details(model, tokenizer, ctx_ids: torch.Tensor,
+                           expected: str, max_new: int = 20) -> Dict[str, Any]:
+    """Greedily decode one answer and return auditable exact-match details."""
+    gen = _greedy_gen(model, tokenizer, ctx_ids, max_new)
+    answer = tokenizer.decode(
+        gen[0, ctx_ids.shape[1]:], skip_special_tokens=True
+    )
+    return _extract_niah_prediction(answer, expected)
 
 
 @torch.no_grad()
 def _niah_one(model, tokenizer, ctx_ids: torch.Tensor,
               expected: str, max_new: int = 20) -> bool:
-    gen = _greedy_gen(model, tokenizer, ctx_ids, max_new)
-    answer = tokenizer.decode(
-        gen[0, ctx_ids.shape[1]:], skip_special_tokens=True
-    ).strip()
-    expected_norm = re.sub(r"[^0-9]", "", expected)
-    answer_norm   = re.sub(r"[^0-9]", "", answer)
-    return expected_norm in answer_norm
+    """Backward-compatible strict exact-match wrapper."""
+    return bool(
+        _niah_generate_details(model, tokenizer, ctx_ids, expected, max_new)["hit"]
+    )
 
 
 def run_niah(model, tokenizer, args, scale: dict) -> Dict:
     print("\n" + "─" * 68)
-    print("  [2/6] NIAH  (needle in Python code haystack)")
+    print("  [2/6] NIAH  (multi-needle: 1 target + 5 decoys, strict match)")
     print("─" * 68)
 
     device  = _device(model)
@@ -735,8 +890,15 @@ def run_niah(model, tokenizer, args, scale: dict) -> Dict:
     depths  = scale["niah_depths"]
     needles = [73847, 51293, 88421, 62017, 39584][:scale["n_niah_seeds"]]
 
+    _NIAH_EXTRA    = {"fixed_ratio_70", "single_L6", "single_L12"}
+    _niah_existing = {c["name"] for c in CONFIGS}
+    _niah_cfgs = CONFIGS + [
+        c for c in ABLATION_CONFIGS
+        if c["name"] in _NIAH_EXTRA and c["name"] not in _niah_existing
+    ]
+
     results: Dict[str, Any] = {}
-    for cfg in CONFIGS:
+    for cfg in _niah_cfgs:
         configure_model(model, cfg)
         cfg_res: Dict[str, Any] = {}
         for ctx_len in lengths:
@@ -1578,39 +1740,6 @@ def print_summary(all_results: Dict) -> None:
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
-
-def _patch_config_auto_map(module_name: str) -> None:
-    """
-    Rewrite config.json auto_map to point at the given local module.
-    AutoModelForCausalLM.from_pretrained(trust_remote_code=True) reads this
-    file each call, so switching the module name here redirects which
-    modeling_*.py is loaded next time the model is instantiated.
-    """
-    cfg_path = os.path.join(MODEL_DIR, "config.json")
-    with open(cfg_path, "r", encoding="utf-8") as f:
-        cfg = json.load(f)
-    cfg["auto_map"]["AutoModel"]          = f"{module_name}.DeepseekV2Model"
-    cfg["auto_map"]["AutoModelForCausalLM"] = f"{module_name}.DeepseekV2ForCausalLM"
-    with open(cfg_path, "w", encoding="utf-8") as f:
-        json.dump(cfg, f, indent=2, ensure_ascii=False)
-    print(f"[ Model backend → {module_name} ]")
-
-
-def _check_eviction_api(model) -> None:
-    """Warn if the loaded model uses the old threshold-based eviction API."""
-    for module in model.modules():
-        if type(module).__name__ == "DeepseekV2Attention":
-            has_new  = hasattr(module, "latent_eviction_coverage_floor")
-            has_knee = hasattr(module, "_adaptive_budget")
-            if has_new and has_knee:
-                print("[OK] Knee-detection eviction API confirmed.")
-            else:
-                print("[WARN] Old threshold-based eviction API detected.")
-                print("       Migrate modeling_deepseek_copy.py -> modeling_deepseek_test.py")
-                print("       for knee-detection eviction before final evaluation.")
-            break
-
-
 def main() -> None:
     args  = parse_args()
     sc    = _scale(args)
@@ -1657,45 +1786,41 @@ def main() -> None:
               "2 (NIAH), and 6 (System). Use --only to override.")
     _run = lambda n: (not _only) or (n in _only)
 
-    _needs_1_5 = any(_run(i) for i in range(1, 6))
-    _needs_6   = _run(6)
+    tok, model = load_model()
+
+    # Check eviction API version
+    for module in model.modules():
+        if type(module).__name__ == "DeepseekV2Attention":
+            has_new = hasattr(module, "latent_eviction_coverage_floor")
+            has_knee = hasattr(module, "_adaptive_budget")
+            if has_new and has_knee:
+                print("[OK] Knee-detection eviction API confirmed.")
+            else:
+                print("[WARN] Old threshold-based eviction API detected.")
+                print("       Migrate modeling_deepseek_copy.py -> modeling_deepseek.py")
+                print("       for knee-detection eviction before final evaluation.")
+            break
 
     all_results: Dict[str, Any] = {}
 
-    # ── Phase A: tests 1-5 — uses modeling_deepseek.py ──────────────────────
-    if _needs_1_5:
-        _patch_config_auto_map("modeling_deepseek")
-        tok, model = load_model()
-        _check_eviction_api(model)
+    if _run(1):
+        all_results["ppl"]         = run_ppl(model, tok, args, sc)
+    if _run(2):
+        all_results["niah"]        = run_niah(model, tok, args, sc)
+    if _run(3):
+        all_results["code_recall"] = run_code_recall(model, tok, args, sc)
 
-        if _run(1):
-            all_results["ppl"]         = run_ppl(model, tok, args, sc)
-        if _run(2):
-            all_results["niah"]        = run_niah(model, tok, args, sc)
-        if _run(3):
-            all_results["code_recall"] = run_code_recall(model, tok, args, sc)
-        if not args.skip_optional:
-            if _run(4):
-                he = run_humaneval(model, tok, args, sc)
-                if he:
-                    all_results["humaneval"] = he
-            if _run(5):
-                lb = run_longbench(model, tok, args, sc)
-                if lb:
-                    all_results["longbench"] = lb
+    if not args.skip_optional:
+        if _run(4):
+            he = run_humaneval(model, tok, args, sc)
+            if he:
+                all_results["humaneval"] = he
+        if _run(5):
+            lb = run_longbench(model, tok, args, sc)
+            if lb:
+                all_results["longbench"] = lb
 
-        if _needs_6:
-            print("\n[ Unloading Phase-A model before Phase-B ... ]")
-            del model
-            gc.collect()
-            torch.cuda.empty_cache()
-
-    # ── Phase B: test 6 — uses modeling_deepseek_test.py ─────────────────────
-    if _needs_6:
-        _patch_config_auto_map("modeling_deepseek_test")
-        tok, model = load_model()
-        _check_eviction_api(model)
-
+    if _run(6):
         all_results["system"] = run_system(model, tok, args, sc)
         chart_path = args.save.replace(".json", "_system.pdf")
         _plot_system_metrics(all_results["system"], save_path=chart_path)

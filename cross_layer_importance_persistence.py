@@ -26,7 +26,7 @@ Experiment 3 — Token Importance Trajectory Visualisation
 
   Outputs:
     trajectory_{label}.pdf   (one file per sequence)
-    trajectory_combined.pdf  (3-panel summary figure)
+    trajectory_combined.pdf  (2x2: quicksort / binary_search / repetitive_code / dp_lcs)
 """
 
 import os
@@ -39,6 +39,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
+plt.rcParams["font.family"] = "DejaVu Sans"
 from scipy import stats
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -57,7 +61,7 @@ DTYPE             = torch.bfloat16
 JACCARD_K_RATIO   = 0.30       # top-K fraction for Jaccard keep-set comparison
 
 # Sequences shown in trajectory plots (must be labels in TEST_CASES)
-TRAJECTORY_LABELS = ["quicksort", "binary_search", "repetitive_code"]
+TRAJECTORY_LABELS = ["quicksort", "binary_search", "repetitive_code", "dp_lcs"]
 
 # ── 10 diverse test sequences (identical to score_visual.py) ─────────────────
 TEST_CASES = [
@@ -726,6 +730,149 @@ def run_experiment1(model, tokenizer, device):
     return spearman_avg, jaccard_avg
 
 
+# ── Intro Figure: per-layer Spearman ρ vs L4 (line chart) ───────────────────
+
+def run_intro_figure(model, tokenizer, device):
+    """
+    Intro-Figure: Cross-Layer Spearman ρ vs Reference Layer L4
+    ============================================================
+    For every committee layer Li compute ρ(Li, L4) averaged over all
+    test sequences.  Draws a clean single-panel line chart suitable for
+    the paper introduction.
+
+    Visual design:
+      • Solid blue line with circular markers.
+      • Dashed red horizontal reference at ρ = 0.84 (core threshold).
+      • Grey vertical dashed line at the L4 position (reference layer).
+      • Shaded region right of L4 coloured light-green to highlight the
+        high-persistence block.
+      • Annotated min ρ in the stable region.
+
+    Output: intro_correlation_vs_L4.pdf
+    """
+    REF_LAYER  = 4          # the reference; must be in COMMITTEE_LAYERS
+    RHO_THRESH = 0.84       # the claimed lower bound
+
+    if REF_LAYER not in COMMITTEE_LAYERS:
+        print(f"[intro_figure] REF_LAYER={REF_LAYER} not in COMMITTEE_LAYERS — skipping.")
+        return
+
+    ref_idx = COMMITTEE_LAYERS.index(REF_LAYER)
+    n_l = len(COMMITTEE_LAYERS)
+
+    # ── Accumulate Spearman ρ(Li, L_ref) for every sequence ──────────────
+    rho_acc = np.zeros(n_l)
+    n_valid = 0
+
+    print("\n" + "=" * 68)
+    print("  Intro Figure: Spearman ρ vs L4 per layer")
+    print("=" * 68)
+
+    for label, text in TEST_CASES:
+        print(f"  {label:<22} … ", end="", flush=True)
+        result = collect_all_layer_scores(model, tokenizer, text, device)
+        if result[0] is None:
+            print("skipped")
+            continue
+        layer_scores, n_tokens = result
+        ref_scores = layer_scores[REF_LAYER]
+        for i, l in enumerate(COMMITTEE_LAYERS):
+            rho, _ = stats.spearmanr(layer_scores[l], ref_scores)
+            rho_acc[i] += rho
+        n_valid += 1
+        print(f"n_tok={n_tokens:4d}  OK")
+
+    if n_valid == 0:
+        print("[ERROR] No valid sequences — cannot plot intro figure.")
+        return
+
+    rho_avg = rho_acc / n_valid
+
+    # ── Console summary ───────────────────────────────────────────────────
+    print(f"\n  Spearman ρ vs L{REF_LAYER} (averaged over {n_valid} sequences):")
+    for i, l in enumerate(COMMITTEE_LAYERS):
+        marker = "  ← reference" if l == REF_LAYER else ""
+        print(f"    L{l:>2}: {rho_avg[i]:.4f}{marker}")
+
+    stable_rhos = [rho_avg[i] for i, l in enumerate(COMMITTEE_LAYERS)
+                   if l >= REF_LAYER and l != REF_LAYER]
+    if stable_rhos:
+        print(f"  Min ρ in stable region (L{REF_LAYER}+): {min(stable_rhos):.4f}")
+
+    # ── Plot ──────────────────────────────────────────────────────────────
+    x_pos  = list(range(n_l))
+    x_lbls = [f"L{l}" for l in COMMITTEE_LAYERS]
+
+    fig, ax = plt.subplots(figsize=(6.5, 3.4))
+
+    # Shaded stable region (L4 onwards, i.e. index ref_idx inclusive)
+    ax.axvspan(ref_idx - 0.45, n_l - 0.55,
+               color="#d4edda", alpha=0.55, zorder=0,
+               label=f"High-persistence region ($\\rho \\geq {RHO_THRESH}$)")
+
+    # Threshold line
+    ax.axhline(RHO_THRESH, color="#d62728", linewidth=1.3,
+               linestyle="--", zorder=1,
+               label=f"$\\rho = {RHO_THRESH}$ threshold")
+
+    # Reference layer vertical marker
+    ax.axvline(ref_idx, color="#7f7f7f", linewidth=1.0,
+               linestyle=":", zorder=1)
+
+    # Main curve
+    ax.plot(x_pos, rho_avg,
+            color="#1f77b4", linewidth=2.2,
+            marker="o", markersize=7, zorder=3,
+            label=f"Spearman $\\rho$(L$_i$, L$_{{{REF_LAYER}}}$)")
+
+    # Annotate the reference point (ρ = 1.0)
+    ax.annotate(
+        f"Reference\n(L{REF_LAYER})",
+        xy=(ref_idx, 1.0),
+        xytext=(ref_idx + 0.55, 0.92),
+        fontsize=9,
+        color="#1f77b4",
+        arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=1.2),
+    )
+
+    # Annotate min ρ in stable region
+    if stable_rhos:
+        min_val  = min(stable_rhos)
+        min_lidx = next(
+            i for i, l in enumerate(COMMITTEE_LAYERS)
+            if l > REF_LAYER and rho_avg[i] == min_val
+        )
+        ax.annotate(
+            f"min $\\rho={min_val:.2f}$",
+            xy=(min_lidx, min_val),
+            xytext=(min_lidx - 1.5, min_val - 0.12),
+            fontsize=8.5,
+            color="#d62728",
+            arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.0),
+        )
+
+    ax.set_xticks(x_pos)
+    ax.set_xticklabels(x_lbls, fontsize=11)
+    ax.set_xlabel("Transformer Layer", fontsize=12)
+    ax.set_ylabel(f"Spearman $\\rho$ with L{REF_LAYER}", fontsize=12)
+    ax.set_ylim(-0.05, 1.08)
+    ax.tick_params(labelsize=10)
+    ax.legend(fontsize=9, loc="lower right", framealpha=0.85)
+    ax.set_title(
+        f"Cross-Layer Importance Score Correlation vs L{REF_LAYER}\n"
+        f"(averaged over {n_valid} code sequences)",
+        fontsize=11, pad=7,
+    )
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.13)
+
+    out = os.path.join(MODEL_DIR, "intro_correlation_vs_L4.pdf")
+    fig.savefig(out, format="pdf", bbox_inches="tight")
+    plt.close(fig)
+    print(f"\n  Saved → intro_correlation_vs_L4.pdf")
+    return rho_avg
+
+
 # ── Experiment 3: Token importance trajectory visualisation ───────────────────
 
 def _plot_trajectory(ax, layer_scores, label, n_tokens):
@@ -784,11 +931,11 @@ def _plot_trajectory(ax, layer_scores, label, n_tokens):
                 linestyle="--", marker="^", markersize=3, label=lbl_m)
 
     ax.set_xticks(x_pos)
-    ax.set_xticklabels(x_lbls, fontsize=8)
+    ax.set_xticklabels(x_lbls, fontsize=13)
     ax.set_ylim(-0.05, 1.08)
-    ax.set_ylabel("Percentile rank (within layer)", fontsize=7.5)
-    ax.set_xlabel("Committee layer", fontsize=7.5)
-    ax.tick_params(labelsize=7)
+    ax.set_ylabel("Percentile rank (within layer)", fontsize=13)
+    ax.set_xlabel("Committee layer", fontsize=13)
+    ax.tick_params(labelsize=12)
     ax.grid(True, alpha=0.25)
 
     # Kendall τ between L4 (first useful layer) and all others.
@@ -803,12 +950,11 @@ def _plot_trajectory(ax, layer_scores, label, n_tokens):
         f"L{l}:{taus[k]:.2f}" for k, l in enumerate(COMMITTEE_LAYERS[1:])
     )
     ax.set_title(
-        f"{label}  (n_tok={n_tokens}, n_mid={n_mid})\n"
-        f"Kendall \u03c4 vs L{ref_layer} (first useful layer) — "
-        f"mean {np.mean(taus):.2f}, min {np.min(taus):.2f}  [{tau_detail}]",
-        fontsize=6.5, pad=4,
+        f"{label}  (n_tok={n_tokens}, n_mid={n_mid})  "
+        f"Kendall \u03c4 vs L{ref_layer}: mean={np.mean(taus):.2f}, min={np.min(taus):.2f}\n",
+        fontsize=11, pad=6,
     )
-    ax.legend(fontsize=6.5, loc="center right", framealpha=0.7)
+    ax.legend(fontsize=11, loc="center right", framealpha=0.7)
 
 
 def run_experiment3(model, tokenizer, device):
@@ -834,12 +980,12 @@ def run_experiment3(model, tokenizer, device):
         print(f"n_mid={len(layer_scores[COMMITTEE_LAYERS[0]]):4d}  OK")
 
         # Individual PDF
-        fig, ax = plt.subplots(figsize=(7, 4.5))
+        fig, ax = plt.subplots(figsize=(9, 6))
         _plot_trajectory(ax, layer_scores, label, n_tokens)
         fig.suptitle(
             "Token Importance Trajectory across Committee Layers\n"
             "Red = high-importance (by L4), Blue = low, Grey = mid",
-            fontsize=8.5,
+            fontsize=14,
         )
         fig.tight_layout(rect=[0, 0, 1, 0.93])
         out = os.path.join(MODEL_DIR, f"trajectory_{label}.pdf")
@@ -851,44 +997,30 @@ def run_experiment3(model, tokenizer, device):
         print("[ERROR] No trajectory sequences collected.")
         return
 
-    # Combined 3-panel PDF
-    n_rec = len(records)
-    fig, axes = plt.subplots(1, n_rec, figsize=(6.5 * n_rec, 5.0))
-    if n_rec == 1:
-        axes = [axes]
-    for ax, (label, layer_scores, n_tokens) in zip(axes, records):
-        _plot_trajectory(ax, layer_scores, label, n_tokens)
-
-    ref_l_label = next((l for l in COMMITTEE_LAYERS if l >= 4), COMMITTEE_LAYERS[0])
-    fig.suptitle(
-        f"Token Importance Trajectories across Committee Layers "
-        f"(token groups selected by L{ref_l_label} rank: Red=top, Blue=bottom, Grey=mid)\n"
-        "Stable, non-crossing red/blue bands indicate cross-layer persistence.",
-        fontsize=9, y=1.01,
-    )
-    fig.tight_layout()
+    # Single 2×2 combined PDF
+    ORDER = ["quicksort", "binary_search", "repetitive_code", "dp_lcs"]
+    records_dict = {lbl: (ls, nt) for lbl, ls, nt in records}
+    fig, axes_2d = plt.subplots(2, 2, figsize=(15, 12))
+    for idx, lbl in enumerate(ORDER):
+        ax = axes_2d[idx // 2][idx % 2]
+        if lbl in records_dict:
+            layer_scores, n_tokens = records_dict[lbl]
+            _plot_trajectory(ax, layer_scores, lbl, n_tokens)
+        else:
+            ax.set_visible(False)
+    fig.tight_layout(pad=2.5)
     out = os.path.join(MODEL_DIR, "trajectory_combined.pdf")
     fig.savefig(out, format="pdf", bbox_inches="tight")
     plt.close(fig)
-    print(f"\n  Saved → trajectory_combined.pdf")
+    print(f"  Saved → trajectory_combined.pdf")
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
-def main():
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-
-    print("\n" + "═" * 68)
-    print("  Cross-Layer Importance Persistence Analysis")
-    print(f"  Committee layers : {COMMITTEE_LAYERS}")
-    print(f"  Device           : {device}")
-    print(f"  Score queries K  : {SCORE_QUERIES}")
-    print(f"  Sink / Recent    : {SINK_TOKENS} / {RECENT_TOKENS}")
-    print("═" * 68)
-
+def _load_model_and_tokenizer(device):
+    """Shared helper: load tokenizer + model, return (model, tok)."""
     print("\n[ Loading tokenizer … ]")
     tok = AutoTokenizer.from_pretrained(MODEL_DIR, trust_remote_code=True)
-
     print("[ Loading model … ]")
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_DIR,
@@ -898,15 +1030,55 @@ def main():
         attn_implementation="eager",
     )
     model.eval()
+    return model, tok
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(
+        description="Cross-Layer Importance Persistence Analysis"
+    )
+    parser.add_argument(
+        "--intro",
+        action="store_true",
+        help="Run ONLY the intro-figure experiment (ρ vs L4 line chart) "
+             "and exit.  Much faster than the full suite.",
+    )
+    args = parser.parse_args()
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+
+    print("\n" + "═" * 68)
+    print("  Cross-Layer Importance Persistence Analysis")
+    print(f"  Committee layers : {COMMITTEE_LAYERS}")
+    print(f"  Device           : {device}")
+    print(f"  Score queries K  : {SCORE_QUERIES}")
+    print(f"  Sink / Recent    : {SINK_TOKENS} / {RECENT_TOKENS}")
+    if args.intro:
+        print("  Mode             : --intro  (intro figure only)")
+    print("═" * 68)
 
     try:
         plt.style.use("seaborn-v0_8-whitegrid")
     except OSError:
         pass
 
-    # ── Run experiments ───────────────────────────────────────────────────
+    model, tok = _load_model_and_tokenizer(device)
+
+    if args.intro:
+        # ── Fast path: only the intro line chart ─────────────────────────
+        run_intro_figure(model, tok, device)
+        out = os.path.join(MODEL_DIR, "intro_correlation_vs_L4.pdf")
+        status = "✓" if os.path.exists(out) else "✗ (not produced)"
+        print("\n" + "═" * 68)
+        print(f"  {status}  intro_correlation_vs_L4.pdf")
+        print("═" * 68)
+        return
+
+    # ── Full suite ────────────────────────────────────────────────────────
     run_experiment1(model, tok, device)
     run_experiment3(model, tok, device)
+    run_intro_figure(model, tok, device)
 
     print("\n" + "═" * 68)
     print("  Output files:")
@@ -916,7 +1088,9 @@ def main():
         "trajectory_quicksort.pdf",
         "trajectory_binary_search.pdf",
         "trajectory_repetitive_code.pdf",
+        "trajectory_dp_lcs.pdf",
         "trajectory_combined.pdf",
+        "intro_correlation_vs_L4.pdf",
     ]:
         path = os.path.join(MODEL_DIR, fname)
         status = "✓" if os.path.exists(path) else "✗ (not produced)"

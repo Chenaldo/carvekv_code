@@ -1,0 +1,15 @@
+# Install a platform-appropriate PyTorch build before this file.
+torch>=2.4
+accelerate
+datasets
+fuzzywuzzy==0.18.0
+huggingface-hub<1
+matplotlib
+numpy
+python-Levenshtein
+pytest
+rouge==1.0.1
+safetensors
+scipy
+tqdm
+transformers==4.57.1
